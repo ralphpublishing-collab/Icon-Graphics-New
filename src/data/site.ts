@@ -781,7 +781,7 @@ export const faqCategories: FAQCategory[] = [
     items: [
       [
         'What exactly does ICON GRAPHICS do?',
-        'We are a founder led creative and media agency. We offer nine core services: Branding & Graphic Design, Photography, Video Production, Website Design, Social Media Management, Digital Marketing, Copywriting, Business Documentation, and Audio Production. We are a one stop shop for your brand’s visual and digital needs.',
+        'We are a founder-led creative and media agency. We offer nine core services: Branding & Graphic Design, Photography, Video Production, Website Design, Social Media Management, Digital Marketing, Copywriting, Business Documentation, and Audio Production. We are a one-stop shop for your brand’s visual and digital needs.',
       ],
       [
         'Do you work with clients outside of Nigeria?',
@@ -794,11 +794,11 @@ export const faqCategories: FAQCategory[] = [
     items: [
       [
         'How much do your services cost?',
-        'Our pricing depends on the scope of the project. However, our entry level tasks start from as low as ₦3,000 (approx. $5). We offer Basic, Standard, and Premium packages for all nine services. Please check our Services page for detailed starting prices.',
+        'Our pricing depends on the scope of the project. Entry-level tasks start from ₦3,000 (approximately $3 at ₦1,200 to $1). We offer Basic, Standard, and Premium packages for all nine services. Please check our Services page for detailed starting prices.',
       ],
       [
         'How do I pay for my project?',
-        'We require a 50% non-refundable deposit to commence any project. The remaining 50% balance is due upon project completion, before the final handover of files. We accept bank transfers in NGN and international payments in USD.',
+        'One-off projects are paid in two stages: 50% deposit before work begins and the remaining 50% before final delivery. Monthly services are paid in advance at the start of each month. We accept bank transfers in NGN and international payments in USD.',
       ],
     ],
   },
@@ -820,7 +820,7 @@ export const faqCategories: FAQCategory[] = [
     items: [
       [
         'How many revisions do I get?',
-        'We want you to be 100% happy. Standard and Premium packages include 2 to 3 rounds of revisions. We will work closely with you to refine the design until it perfectly matches your vision.',
+        'Basic packages include 1 revision round, Standard packages include 2 rounds, and Premium packages include 3 rounds within the agreed brief. Additional revisions are quoted separately.',
       ],
       [
         'How long will my project take?',
