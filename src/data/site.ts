@@ -61,21 +61,21 @@ export const services: ServiceDetail[] = [
       {
         name: 'Basic',
         priceNgn: '₦3,000',
-        priceUsd: '$5',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Single flyer or document.',
       },
       {
         name: 'Standard',
         priceNgn: '₦25,000',
-        priceUsd: '$20',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Logo + Business Card + Letterhead.',
       },
       {
         name: 'Premium',
         priceNgn: '₦80,000',
-        priceUsd: '$65',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Full Identity System + Guidelines.',
       },
@@ -101,21 +101,21 @@ export const services: ServiceDetail[] = [
       {
         name: 'Basic',
         priceNgn: '₦3,000',
-        priceUsd: '$5',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Basic retouching per image.',
       },
       {
         name: 'Standard',
         priceNgn: '₦35,000',
-        priceUsd: '$30',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: '1 Hour Shoot + 5 retouched images.',
       },
       {
         name: 'Premium',
         priceNgn: '₦120,000',
-        priceUsd: '$100',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Full Day Commercial Shoot + 20 images.',
       },
@@ -140,21 +140,21 @@ export const services: ServiceDetail[] = [
       {
         name: 'Basic',
         priceNgn: '₦5,000',
-        priceUsd: '$5',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Short form edit with provided footage.',
       },
       {
         name: 'Standard',
         priceNgn: '₦60,000',
-        priceUsd: '$50',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: '1 Min Promo Video.',
       },
       {
         name: 'Premium',
         priceNgn: '₦150,000',
-        priceUsd: '$120',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Corporate/Event Video + Post production.',
       },
@@ -178,21 +178,21 @@ export const services: ServiceDetail[] = [
       {
         name: 'Basic',
         priceNgn: '₦40,000',
-        priceUsd: '$35',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: '1 Page Landing Page.',
       },
       {
         name: 'Standard',
         priceNgn: '₦120,000',
-        priceUsd: '$100',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: '3 to 5 Page Business Website.',
       },
       {
         name: 'Premium',
         priceNgn: '₦250,000+',
-        priceUsd: '$200+',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'E-commerce/Custom Web App.',
       },
@@ -216,21 +216,21 @@ export const services: ServiceDetail[] = [
       {
         name: 'Basic',
         priceNgn: '₦20,000',
-        priceUsd: '$15',
+        priceUsd: 'USD quoted separately',
         billing: 'per month',
         description: '8 Graphics + Captions.',
       },
       {
         name: 'Standard',
         priceNgn: '₦50,000',
-        priceUsd: '$40',
+        priceUsd: 'USD quoted separately',
         billing: 'per month',
         description: '15 Graphics + 4 Reels.',
       },
       {
         name: 'Premium',
         priceNgn: '₦100,000',
-        priceUsd: '$80',
+        priceUsd: 'USD quoted separately',
         billing: 'per month',
         description: 'Full Account Management + Analytics.',
       },
@@ -253,23 +253,23 @@ export const services: ServiceDetail[] = [
       {
         name: 'Basic',
         priceNgn: '₦15,000',
-        priceUsd: '$10',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Ad Setup + Audience Research.',
       },
       {
         name: 'Standard',
         priceNgn: '₦45,000',
-        priceUsd: '$35',
+        priceUsd: 'USD quoted separately',
         billing: 'per month',
         description: '1 Month Campaign Management.',
       },
       {
         name: 'Premium',
         priceNgn: '₦120,000',
-        priceUsd: '$100',
+        priceUsd: 'USD quoted separately',
         billing: 'per month',
-        description: '3 Month Aggressive Growth Campaign.',
+        description: '3-month campaign management, billed at ₦120,000 per month.',
       },
     ],
   },
@@ -290,21 +290,21 @@ export const services: ServiceDetail[] = [
       {
         name: 'Basic',
         priceNgn: '₦3,000',
-        priceUsd: '$5',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Pack of 5 Social Media Captions.',
       },
       {
         name: 'Standard',
         priceNgn: '₦25,000',
-        priceUsd: '$20',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Website Copy up to 3 pages.',
       },
       {
         name: 'Premium',
         priceNgn: '₦50,000',
-        priceUsd: '$40',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: '4 SEO Optimized Blog Articles.',
       },
@@ -328,21 +328,21 @@ export const services: ServiceDetail[] = [
       {
         name: 'Basic',
         priceNgn: '₦3,000',
-        priceUsd: '$5',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'CV/Resume Revamp.',
       },
       {
         name: 'Standard',
         priceNgn: '₦30,000',
-        priceUsd: '$25',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Company Profile or Pitch Deck.',
       },
       {
         name: 'Premium',
         priceNgn: '₦75,000',
-        priceUsd: '$60',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Comprehensive Proposal + Financials.',
       },
@@ -365,21 +365,21 @@ export const services: ServiceDetail[] = [
       {
         name: 'Basic',
         priceNgn: '₦3,000',
-        priceUsd: '$5',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Audio Cleanup up to 5 minutes.',
       },
       {
         name: 'Standard',
         priceNgn: '₦15,000',
-        priceUsd: '$15',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Professional Voiceover up to 2 minutes.',
       },
       {
         name: 'Premium',
         priceNgn: '₦50,000',
-        priceUsd: '$40',
+        priceUsd: 'USD quoted separately',
         billing: 'one-time',
         description: 'Custom Brand Jingle.',
       },
@@ -388,7 +388,7 @@ export const services: ServiceDetail[] = [
 ]
 
 export const pricingDisclaimer =
-  'Basic, Standard and Premium packages are scoped around deliverables and timelines. Quick single-asset graphic tasks start from ₦3,000 (approximately $5); larger brand identity, website, video production and corporate documentation projects are custom-quoted within 24 hours. Ad spend for digital marketing is funded separately by the client.'
+  'Basic, Standard and Premium packages are scoped around deliverables and timelines. Quick single-asset graphic tasks start from ₦3,000 for eligible single-asset tasks; international USD quotations are provided separately at invoicing; larger brand identity, website, video production and corporate documentation projects are custom-quoted within 24 hours. Ad spend for digital marketing is funded separately by the client.'
 
 export type Project = {
   id: string
@@ -720,15 +720,15 @@ export const processDescriptions = [
 ]
 
 export const packagePrices: Record<string, string> = {
-  branding: 'From ₦3,000 / $5',
-  photography: 'From ₦3,000 / $5',
-  video: 'From ₦5,000 / $5',
-  web: 'From ₦40,000 / $35',
-  social: 'From ₦20,000 / $15 per month',
-  marketing: 'From ₦15,000 / $10',
-  writing: 'From ₦3,000 / $5',
-  documentation: 'From ₦3,000 / $5',
-  audio: 'From ₦3,000 / $5',
+  branding: 'From ₦3,000 · USD quoted separately',
+  photography: 'From ₦3,000 · USD quoted separately',
+  video: 'From ₦5,000 · USD quoted separately',
+  web: 'From ₦40,000 · USD quoted separately',
+  social: 'From ₦20,000 · USD quoted separately per month',
+  marketing: 'From ₦15,000 · USD quoted separately',
+  writing: 'From ₦3,000 · USD quoted separately',
+  documentation: 'From ₦3,000 · USD quoted separately',
+  audio: 'From ₦3,000 · USD quoted separately',
 }
 
 export const packages = services.map((service) => ({
@@ -748,15 +748,15 @@ export const faqs = [
   ],
   [
     'Do you work with clients outside of Nigeria?',
-    'Yes, absolutely. We are based in Nigeria but create beyond borders. We work with international clients and accept payments in both Naira (₦) and US Dollars ($).',
+    'Yes, absolutely. We are based in Nigeria but create beyond borders. We work with international clients and accept NGN bank transfers and international payments by USD wire or bank transfer, Wise and invoice payment links.',
   ],
   [
     'How much do your services cost?',
-    'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Quick single-asset graphic tasks start from ₦3,000 (approximately $5). Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
+    'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Quick single-asset graphic tasks start from ₦3,000 for eligible single-asset tasks; international USD quotations are provided separately at invoicing. Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
   ],
   [
     'How do I pay for my project?',
-    'Projects begin with a 50% mobilization deposit to reserve scheduling and establish the creative direction. The remaining 50% balance is due upon your approval of the completed work and before final source-file handover. We accept NGN bank transfers and international USD payments, including wire or bank transfer, Wise and invoice payment links.',
+    'One-off projects are paid 50% before work begins and 50% before final delivery. Monthly services are paid in advance each month. We accept NGN bank transfer, USD wire or bank transfer, Wise and invoice payment links.',
   ],
   [
     'How do we begin working together?',
@@ -768,7 +768,7 @@ export const faqs = [
   ],
   [
     'How many revisions do I get?',
-    'Revision rounds are agreed in your project scope. Standard and Premium packages typically include 2 to 3 rounds of revisions, with feedback focused on the approved brief and deliverables.',
+    'Revision rounds are agreed in your project scope. Basic packages include 1 revision round, Standard packages include 2 rounds and Premium packages include 3 rounds within the agreed brief.',
   ],
   [
     'How long will my project take?',
@@ -804,7 +804,7 @@ export const faqCategories: FAQCategory[] = [
     items: [
       [
         'How much do your services cost?',
-        'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Quick single-asset graphic tasks start from ₦3,000 (approximately $5). Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
+        'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Quick single-asset graphic tasks start from ₦3,000 for eligible single-asset tasks; international USD quotations are provided separately at invoicing. Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
       ],
       [
         'How do I pay for my project?',
@@ -830,7 +830,7 @@ export const faqCategories: FAQCategory[] = [
     items: [
       [
         'How many revisions do I get?',
-        'Revision rounds are agreed in your project scope. Standard and Premium packages typically include 2 to 3 rounds of revisions, with feedback focused on the approved brief and deliverables.',
+        'Basic packages include 1 revision round, Standard packages include 2 rounds and Premium packages include 3 rounds within the agreed brief. Additional rounds are quoted before work continues.',
       ],
       [
         'How long will my project take?',
