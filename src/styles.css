@@ -6238,3 +6238,49 @@ img, video, iframe {
   margin-top: 2px;
   accent-color: #65dbed;
 }
+
+.tier-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tier-price-usd {
+  color: #aeb3bd;
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+.tier-billing-label {
+  margin: 3px 0 8px;
+  color: #65dbed;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+@media (max-width: 400px) {
+  .nav {
+    gap: 4px;
+  }
+  .logo img {
+    width: 30px !important;
+    height: 30px !important;
+    flex-basis: 30px;
+  }
+  .logo > span {
+    font-size: 10px;
+  }
+  .nav-actions {
+    gap: 3px;
+  }
+  .nav-actions .button {
+    min-height: 34px;
+    padding: 6px 6px;
+    font-size: 8px;
+  }
+  .menu-toggle {
+    min-height: 34px;
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+}
