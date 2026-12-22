@@ -39,7 +39,7 @@ export const insights: Insight[] = [
   {
     slug: 'prepare-a-creative-brief',
     title: 'How to Prepare a Creative Brief',
-    category: 'Branding',
+    category: 'Branding & Graphic Design',
     summary:
       'Before a single pixel is designed or a camera is turned on, the most important step of any creative project is the brief.',
     published: '2026-11-01',
@@ -74,7 +74,7 @@ export const insights: Insight[] = [
   {
     slug: 'plan-your-business-website',
     title: 'Business Website Design That Converts',
-    category: 'Website development',
+    category: 'Website Design',
     summary:
       'Before thinking about animations, color schemes, or layout trends, the most critical question is: what is the user’s journey?',
     published: '2026-11-01',
@@ -109,7 +109,7 @@ export const insights: Insight[] = [
   {
     slug: 'prepare-media-project-references',
     title: 'Video Production: References & Permissions',
-    category: 'Video production',
+    category: 'Video Production & Editing',
     summary:
       'Video is one of the most powerful storytelling mediums, but smooth production starts with disciplined preparation.',
     published: '2026-11-01',
@@ -144,7 +144,7 @@ export const insights: Insight[] = [
   {
     slug: "the-power-of-visual-communication",
     title: "The Power of Visual Communication",
-    category: "Graphic design",
+    category: "Branding & Graphic Design",
     summary:
       "Design is more than just making things look pretty. It's how your brand speaks before you say a single word.",
     published: '2026-11-05',
@@ -291,16 +291,15 @@ export const insights: Insight[] = [
 ]
 
 export const insightTopics = [
-  'Branding',
-  'Graphic design',
-  'Photography',
-  'Video production',
-  'Website development',
-  'Social media',
-  'Digital marketing',
-  'Business writing',
-  'Business documentation',
-  'Audio production',
+  'Branding & Graphic Design',
+  'Photography & Photo Editing',
+  'Video Production & Editing',
+  'Website Design',
+  'Social Media Management & Content Creation',
+  'Digital Marketing',
+  'Writing & Copywriting',
+  'Business Documentation',
+  'Audio Production',
 ]
 
 export function insightDate(date: string) {
