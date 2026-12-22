@@ -269,7 +269,7 @@ export const services: ServiceDetail[] = [
         priceNgn: '₦120,000',
         priceUsd: 'USD quoted separately',
         billing: 'per month',
-        description: '3-month campaign management, billed at ₦120,000 per month.',
+        description: '3-month campaign management.',
       },
     ],
   },
