@@ -1337,10 +1337,6 @@ export function Founder() {
               centres on understanding what clients need and finding a clear,
               considered way to express it.
             </p>
-            <h3>We create. We connect. We transform.</h3>
-            <p>
-              Rapheal Adebayo is the Founder and Creative Director of ICON GRAPHICS. Driven by a belief that every brand has a unique story, Rapheal founded the agency to bridge the gap between bold ideas and flawless execution. With a hands-on approach, he personally oversees the creative direction of every project, ensuring that clients don't just get a service, they get a dedicated partner. Based in Nigeria and working with clients globally, Rapheal's vision is to empower businesses with design that speaks, media that engages, and digital solutions that convert.
-            </p>
             <h3>A philosophy of purpose</h3>
             <p>
               Every visual, word and creative decision serves a purpose. The
@@ -2194,7 +2190,7 @@ export function Privacy() {
         </p>
         <h2>Hosting and Form Processing</h2>
         <p>
-          Our web services are hosted via Netlify infrastructure with TLS encryption. Enquiries submitted through our forms are securely routed to our creative director. Technical logging is restricted to standard server telemetry for security and spam prevention.
+          Our website is hosted on Cloudflare and uses encrypted connections. Enquiry details are processed to respond to your request, prepare quotations and coordinate any project you choose to undertake with us. Technical logging is limited to information needed for service reliability, security and spam prevention.
         </p>
         <h2>Data Retention Period</h2>
         <p>
