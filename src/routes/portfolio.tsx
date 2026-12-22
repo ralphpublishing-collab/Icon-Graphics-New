@@ -8,7 +8,7 @@ export const Route = createFileRoute('/portfolio')({
       {
         name: 'description',
         content:
-          'Explore authentic ICON GRAPHICS client work across brand identity, beauty campaigns, business documentation, product packaging and digital creative.',
+          'Explore five confirmed ICON GRAPHICS case studies, with project objectives, creative direction, deliverables and client locations across three countries.',
       },
       { property: 'og:title', content: 'Portfolio | ICON GRAPHICS' },
       {
