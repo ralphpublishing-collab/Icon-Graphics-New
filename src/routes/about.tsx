@@ -8,7 +8,7 @@ export const Route = createFileRoute('/about')({
       {
         name: 'description',
         content:
-          'Meet ICON GRAPHICS, a founder-led creative and digital studio in Ilorin, Nigeria, serving businesses locally and worldwide.',
+          'Meet ICON GRAPHICS, a founder-led creative, media and digital solutions agency in Ilorin, Nigeria, serving businesses across Nigeria and worldwide.',
       },
       { property: 'og:title', content: 'About | ICON GRAPHICS' },
       {
