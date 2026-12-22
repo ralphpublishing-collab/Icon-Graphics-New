@@ -1189,9 +1189,22 @@ export function PageHero({
 }
 function TeamSection() {
   const members = [
-    { name: 'Olamilekan Jamiu', role: 'Digital Marketing & Brand Communications Specialist', focus: 'Supports digital campaigns, brand messaging and online visibility, helping clients communicate clearly and connect with the audiences that matter.', initials: 'OJ' },
-    { name: 'Emmanuel Adebayo', role: 'Creative Media & Production Specialist', focus: 'Supports photography, video production and multimedia content, helping bring brand stories and creative concepts to life.', initials: 'EA' },
-    { name: 'Naomi Oladele', role: 'Client Relations & Project Coordination Specialist', focus: 'Supports client communication, project coordination and delivery follow-up, helping keep each engagement organised and responsive.', initials: 'NO' },
+    {
+      name: 'Naomi Adeyemi',
+      role: 'Client Relations & Communications Manager',
+      focus:
+        'Supports client communication, enquiry coordination and relationship management, helping each project move forward with clarity and responsiveness.',
+      initials: 'NA',
+      image: '/img/naomi-adeyemi.jpg',
+    },
+    {
+      name: 'Samuel Balogun',
+      role: 'Digital Operations & Project Manager',
+      focus:
+        'Coordinates digital operations and project workflows, supporting organised delivery, clear task tracking and smooth collaboration across creative and digital projects.',
+      initials: 'SB',
+      image: '/img/samuel-balogun.jpg',
+    },
   ]
   return (
     <section className="section team-section" id="team" aria-labelledby="team-title">
@@ -1199,16 +1212,27 @@ function TeamSection() {
         <div style={{ maxWidth: '720px', marginBottom: '38px' }}>
           <Label>THE PEOPLE BEHIND THE WORK</Label>
           <h2 id="team-title">A team built around <em>good ideas.</em></h2>
-          <p className="large-copy">A growing creative team bringing together thoughtful communication, media production and dependable project support.</p>
+          <p className="large-copy">
+            Meet the people supporting client relationships, project coordination and digital operations at ICON GRAPHICS.
+          </p>
         </div>
-        <div className="values-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))' }}>
+        <div className="values-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))' }}>
           {members.map((member) => (
-            <article key={member.name} className="team-member-card" style={{ padding: '28px', border: '1px solid rgba(255,255,255,.12)', borderRadius: '10px', background: 'rgba(255,255,255,.035)' }}>
-              <div aria-hidden="true" style={{ width: '104px', height: '104px', marginBottom: '22px', borderRadius: '50%', display: 'grid', placeItems: 'center', background: 'linear-gradient(135deg, #f72585, #9b5de5 55%, #00b4d8)', color: '#fff', fontSize: '27px', fontWeight: 800, letterSpacing: '.04em' }}>{member.initials}</div>
-              <h3 style={{ marginBottom: '8px' }}>{member.name}</h3>
-              <p style={{ color: '#65dbed', fontWeight: 700, lineHeight: 1.5, marginBottom: '14px' }}>{member.role}</p>
-              <p style={{ lineHeight: 1.75 }}>{member.focus}</p>
-              <span style={{ display: 'inline-block', marginTop: '18px', color: '#a6abb6', fontSize: '11px', letterSpacing: '.12em', textTransform: 'uppercase' }}>Team member</span>
+            <article key={member.name} className="team-member-card" style={{ display: 'flex', alignItems: 'flex-start', gap: '22px', padding: '24px', border: '1px solid rgba(255,255,255,.12)', borderRadius: '10px', background: 'rgba(255,255,255,.035)' }}>
+              <img
+                src={member.image}
+                alt={member.name}
+                loading="lazy"
+                width="112"
+                height="140"
+                style={{ width: '112px', height: '140px', flex: '0 0 112px', objectFit: 'cover', objectPosition: 'center top', borderRadius: '8px', border: '1px solid rgba(255,255,255,.18)' }}
+              />
+              <div style={{ minWidth: 0 }}>
+                <h3 style={{ marginBottom: '8px' }}>{member.name}</h3>
+                <p style={{ color: '#65dbed', fontWeight: 700, lineHeight: 1.5, marginBottom: '12px' }}>{member.role}</p>
+                <p style={{ lineHeight: 1.7 }}>{member.focus}</p>
+                <span style={{ display: 'inline-block', marginTop: '14px', color: '#a6abb6', fontSize: '11px', letterSpacing: '.12em', textTransform: 'uppercase' }}>ICON GRAPHICS TEAM</span>
+              </div>
             </article>
           ))}
         </div>
@@ -1216,7 +1240,6 @@ function TeamSection() {
     </section>
   )
 }
-
 export function About() {
   return (
     <Layout>
