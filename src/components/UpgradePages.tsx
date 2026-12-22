@@ -23,9 +23,7 @@ export function Pricing() {
             <h2>Clarity before commitment.</h2>
             <p>
               We collaborate with businesses, brands and individuals in Nigeria
-              and internationally. Prices are provided in Nigerian Naira (₦) and
-              US Dollars ($). Standard packages include 2 to 3 rounds of
-              revisions.
+              and internationally. Prices are provided in Nigerian Naira (₦) and US Dollars ($), calculated at ₦1,200 = US$1. Basic packages include 1 revision round, Standard packages include 2 rounds, and Premium packages include 3 rounds.
             </p>
           </div>
           <div className="package-grid">
@@ -164,10 +162,7 @@ export function Pricing() {
                 color: '#959aa5',
               }}
             >
-              Deposit policy: A 50% non-refundable deposit is required to
-              commence work. The final 50% balance is payable upon project
-              completion before the final handover of deliverables. Full
-              copyright transfers to the client upon full payment.
+              One-off projects require a 50% deposit before work begins and the remaining 50% before final delivery. Monthly services are paid in advance at the start of each month. Full copyright transfers to the client upon full payment.
             </p>
           </div>
         </div>
