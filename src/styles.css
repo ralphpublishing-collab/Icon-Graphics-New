@@ -6284,3 +6284,11 @@ img, video, iframe {
     font-size: 9px;
   }
 }
+
+.concept-pill {
+  max-width: calc(100% - 20px);
+  white-space: normal;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
