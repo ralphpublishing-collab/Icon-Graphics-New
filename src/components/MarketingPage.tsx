@@ -311,13 +311,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {label}
               </a>
             ))}
-            <a className="button yellow small nav-quote" href="/request-a-quote/">
-              Request a Quote
-            </a>
-            <WA className="button outline small nav-whatsapp" ariaLabel="WhatsApp ICON GRAPHICS">
-              WhatsApp
-            </WA>
           </nav>
+          <div className="nav-actions">
+            <a className="button yellow small" href="/request-a-quote/">Request a Quote</a>
+            <WA className="button outline small" ariaLabel="WhatsApp ICON GRAPHICS">WhatsApp</WA>
+          </div>
         </div>
       </header>
       <main id="main">{children}</main>
