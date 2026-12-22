@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { Layout } from '../components/MarketingPage'
-import { services } from '../data/site'
+import { EnquiryForm } from '../components/EnquiryForm'
 
 function CreativeStudio() {
   const [goal, setGoal] = useState('Launch a new business')
@@ -13,15 +13,6 @@ function CreativeStudio() {
   const [match, setMatch] = useState<{service?: string; rationale?: string; next_step?: string} | null>(null)
   const [matchLoading, setMatchLoading] = useState(false)
   const [matchError, setMatchError] = useState('')
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [phone, setPhone] = useState('')
-  const [service, setService] = useState('Branding & Graphic Design')
-  const [brief, setBrief] = useState('')
-  const [file, setFile] = useState<File | null>(null)
-  const [fileInputKey, setFileInputKey] = useState(0)
-  const [fileError, setFileError] = useState('')
-  const [status, setStatus] = useState<'idle'|'sending'|'success'|'error'>('idle')
 
   async function generateMatch() {
     setMatchLoading(true)
@@ -64,62 +55,16 @@ function CreativeStudio() {
     }
   }
 
-  function resetRequest() {
-    setName('')
-    setEmail('')
-    setPhone('')
-    setService('Branding & Graphic Design')
-    setBrief('')
-    setFile(null)
-    setFileError('')
-    setFileInputKey(key => key + 1)
-    setStatus('idle')
-  }
-
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    if (status === 'sending') return
-    if (file && file.size > 5 * 1024 * 1024) {
-      setFileError('Please choose a file under 5 MB.')
-      return
-    }
-    if (file && !['application/pdf', 'image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setFileError('Please use a PDF, JPEG, PNG or WebP file.')
-      return
-    }
-    setFileError('')
-    const data = new FormData()
-    data.append('form-name', 'project-enquiry')
-    data.append('bot-field', '')
-    data.append('name', name)
-    data.append('email', email)
-    data.append('phone', phone)
-    data.append('service', service)
-    data.append('message', brief)
-    data.append('business', '')
-    data.append('budget', '')
-    data.append('currency', 'NGN')
-    data.append('deadline', '')
-    data.append('deliverables', 'Submitted through Creative Studio')
-    data.append('reference-links', '')
-    data.append('contact-method', 'WhatsApp')
-    data.append('consent', 'agreed')
-    data.append('additional-services', '')
-    if (file) data.append('reference-file', file)
-    setStatus('sending')
-    try {
-      const response = await fetch('https://forms-api.icongraphics.com.ng/', {
-        method: 'POST',
-        body: data,
-        signal: AbortSignal.timeout(20000),
-      })
-      const result = await response.json() as { ok?: boolean }
-      if (!response.ok || result.ok !== true) throw new Error('Request failed')
-      setStatus('success')
-    } catch {
-      setStatus('error')
-    }
-  }
+  const campaignStarterNotes = campaign
+    ? [
+        campaign.campaign_title,
+        campaign.objective,
+        ...(campaign.ideas || []).map((idea, index) =>
+          `Idea ${index + 1}: ${idea.title}\nConcept: ${idea.concept}\nFormat: ${idea.format}\nCall to action: ${idea.call_to_action}`,
+        ),
+        ...(campaign.recommended_sequence || []).map((step, index) => `Step ${index + 1}: ${step}`),
+      ].filter(Boolean).join('\n\n')
+    : ''
 
   return <Layout>
     <section className="section">
@@ -160,21 +105,9 @@ function CreativeStudio() {
         </div>
         <section className="creative-panel creative-request" id="quick-request">
           <span className="eyebrow">03 / TAKE THE NEXT STEP</span>
-          <h2 style={{ margin: '16px 0' }}>Send a design request</h2>
-          <p>Share the essentials and attach a reference. The ICON GRAPHICS team will review your request and follow up.</p>
-          {status === 'success' ? <div className="form-success" role="status"><h2>Request received.</h2><p>Your request has been saved successfully. A confirmation email will be sent if email delivery is available.</p><button className="button outline small" onClick={resetRequest}>Send another request</button></div> :
-          <form onSubmit={submit} className="creative-form" aria-busy={status === 'sending'}>
-            <label className="creative-label">Your name<input required value={name} onChange={e=>setName(e.target.value)} autoComplete="name" /></label>
-            <label className="creative-label">Email address<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" /></label>
-            <label className="creative-label">WhatsApp number<input required type="tel" value={phone} onChange={e=>setPhone(e.target.value)} autoComplete="tel" /></label>
-            <label className="creative-label">Service required<select value={service} onChange={e=>setService(e.target.value)}>{services.map(s=><option key={s.id}>{s.title}</option>)}</select></label>
-            <label className="creative-label creative-full">Describe what you need<textarea required rows={5} value={brief} onChange={e=>setBrief(e.target.value)} placeholder="Tell us about the design, intended audience, content and expected outcome." /></label>
-            <label className="creative-label creative-full">Reference file (optional, PDF/JPG/PNG/WebP, max 5 MB)<input key={fileInputKey} type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={e=>setFile(e.target.files?.[0] || null)} /></label>
-            {fileError && <p className="creative-error creative-full" role="alert">{fileError}</p>}
-            <label className="creative-consent creative-full"><input type="checkbox" required /> I agree to the <a href="/privacy">Privacy Policy</a> and consent to being contacted about this request.</label>
-            {status==='error' && <p className="creative-error creative-full" role="alert">We could not confirm that your request was saved. Please try again, or use the existing <a href="/request-a-quote">project enquiry form</a>.</p>}
-            <button className="button yellow creative-full" disabled={status==='sending'}>{status==='sending'?'Sending request…':'Send design request'}</button>
-          </form>}
+          <h2 style={{ margin: '16px 0' }}>Turn the direction into a project brief</h2>
+          <p>Send your details through the same secure enquiry form used on our Contact and Request a Quote pages. Any campaign starter notes generated above will be added to your brief for review.</p>
+          <EnquiryForm initialMessage={campaignStarterNotes} />
         </section>
       </div>
     </section>
