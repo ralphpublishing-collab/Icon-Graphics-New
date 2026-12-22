@@ -12,9 +12,7 @@ export const Route = createFileRoute('/portfolio')({
       },
       { property: 'og:title', content: 'Portfolio | ICON GRAPHICS' },
       {
-        property: 'og:description',
-        content:
-          'View client case studies from Nigeria and international projects across branding, media and digital experiences.',
+        property: 'og:description', content: 'Explore five confirmed ICON GRAPHICS case studies, with project objectives, creative direction, deliverables and client locations across three countries.',
       },
     ],
     links: [
