@@ -14,9 +14,7 @@ export const Route = createFileRoute('/project-delivery')({
         content: 'Project Delivery Policy | ICON GRAPHICS',
       },
       {
-        property: 'og:description',
-        content:
-          'Understand project delivery, approvals, file formats and usage-rights discussions at ICON GRAPHICS.',
+        property: 'og:description', content: 'Review ICON GRAPHICS project milestones, 50/50 one-off payment, monthly advance payments, revisions, file handover and ownership terms.',
       },
       {
         property: 'og:url',
