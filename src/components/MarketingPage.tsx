@@ -1627,7 +1627,7 @@ function VideoPreview({ label }: { label: string }) {
     <div className="art svc-visual svc-video">
       <div
         role="img"
-        aria-label={label + ' (concept preview)'}
+        aria-label={label + ' (illustrative mockup, not a shipped client deliverable)'}
         className="svc-fill"
       >
         <PreviewPhoto url={PREVIEW_PHOTOS.video} />
@@ -1660,7 +1660,7 @@ function VideoPreview({ label }: { label: string }) {
         </span>
         <span className="svc-time">01:30</span>
       </div>
-      <span className="concept-pill">CONCEPT PREVIEW</span>
+      <span className="concept-pill">ILLUSTRATIVE MOCKUP</span>
     </div>
   )
 }
@@ -1687,11 +1687,11 @@ export function ServicePreview({
           <div
             className={'art svc-visual svc-' + id}
             role="img"
-            aria-label={meta.label + ' (concept preview)'}
+            aria-label={meta.label + ' (illustrative mockup, not a shipped client deliverable)'}
           >
             <PreviewVisual id={id} />
           </div>
-          <span className="concept-pill">CONCEPT PREVIEW</span>
+          <span className="concept-pill">ILLUSTRATIVE MOCKUP</span>
         </a>
       )}
       <div className="project-info">
@@ -1821,14 +1821,11 @@ export function Services() {
           </div>
         </section>
       ))}
-      <section
-        className="section"
-        style={{ paddingTop: '20px', paddingBottom: '60px' }}
-      >
+      <section className="section" style={{ paddingTop: '20px', paddingBottom: '60px' }}>
         <div className="wrap">
-          <div className="pricing-disclaimer-box">
-            <strong>Pricing Information:</strong> {pricingDisclaimer}
-          </div>
+          <p className="pricing-reference-note">
+            Package details and payment arrangements are listed on the <a href="/pricing/">Pricing page</a>.
+          </p>
         </div>
       </section>
     </Layout>
@@ -2228,31 +2225,27 @@ export function Privacy() {
       <PageHero
         label="DATA PROTECTION"
         title="Privacy Policy"
-        description="How ICON GRAPHICS collects, protects, and retains project and enquiry information."
+        description="How ICON GRAPHICS collects, uses and protects enquiry, newsletter, reference-file and Creative Studio information under the Nigeria Data Protection Act 2023."
       />
       <article className="legal wrap">
-        <p>Last updated: November 2026</p>
-        <h2>Information We Collect</h2>
-        <p>
-          When you submit an enquiry, request a quote, or message us, we collect the details you provide: your full name, email address, WhatsApp telephone number, business or brand name, service selections, project description, deliverables, deadline, budget parameters, and reference materials.
-        </p>
-        <h2>How We Use Your Information</h2>
-        <p>
-          We use this information exclusively to communicate with you regarding your creative brief, prepare quotations, schedule project deliverables, and execute client contracts. We do not sell, rent, or share client information with third party advertisers.
-        </p>
-        <h2>Hosting and Form Processing</h2>
-        <p>
-          Our website is delivered over HTTPS through Cloudflare-hosted infrastructure. Enquiries submitted through our forms are securely routed to our creative director. Technical logging is restricted to standard server telemetry for security and spam prevention.
-        </p>
-        <h2>Data Retention Period</h2>
-        <p>
-          In accordance with our commercial policy, all client enquiry records, correspondence, and project files are securely maintained for <strong>12 months</strong> following delivery or last active contact, after which they are safely deleted.
-        </p>
-        <h2>Your Rights and Data Inquiries</h2>
-        <p>
-          You may request access to, correction of, or earlier deletion of your personal data at any time by contacting{' '}
-          <a href="mailto:hello@icongraphics.com.ng">hello@icongraphics.com.ng</a>.
-        </p>
+        <p>Last updated: December 2026</p>
+        <h2>1. Information We Collect</h2>
+        <p>Project enquiries may include your name, email, WhatsApp number, business name, requested services, project brief, budget, deadline, contact preference, links and reference files you choose to upload. Newsletter subscriptions collect your email address and subscription preference. Creative Studio tools may process the business goal, industry, intended audience and campaign prompts you enter.</p>
+        <h2>2. How We Use Information</h2>
+        <p>We use enquiry details to respond, prepare quotations, plan and deliver projects, manage client communication and meet legal obligations. Newsletter details are used to send ICON GRAPHICS updates and relevant creative insights. We do not sell personal information or provide it to third-party advertisers.</p>
+        <h2>3. Website, Form and Email Providers</h2>
+        <p>The website is hosted and protected through Cloudflare. Project enquiries and newsletter subscriptions are submitted to our form-processing endpoint at forms-api.icongraphics.com.ng. Resend is used to deliver related email notifications. These providers process the information needed to operate the forms, store submissions and deliver notifications. Technical logs may be processed for security, reliability and spam prevention.</p>
+        <h2>4. Creative Studio and Third-Party AI Processing</h2>
+        <p>When you use AI-assisted service guidance or campaign idea generation, the goal, industry, audience and prompt details you submit are sent to the Creative Studio AI service at studio-ai.icongraphics.com.ng for processing by its configured AI provider. Do not submit passwords, payment details, confidential business secrets or sensitive personal information to these tools. AI-generated suggestions are starting points and should be reviewed before use. Enquiry details are not sent to the AI service unless you choose to include the generated notes in your project brief.</p>
+        <h2>5. Reference Files and Retention</h2>
+        <p>Reference uploads are limited to one PDF or image file up to 5 MB and are used to understand and deliver your enquiry or project. Enquiry records, reference files and project correspondence are retained for up to 12 months after delivery or last active contact, unless a longer period is required by law or to resolve a dispute. You may request earlier deletion by emailing hello@icongraphics.com.ng. We will assess and action the request subject to legal, contractual and security requirements. Please retain your own copies of important files.</p>
+        <h2>6. Newsletter and Unsubscribing</h2>
+        <p>You may unsubscribe from newsletter messages using an unsubscribe link where provided, or by emailing hello@icongraphics.com.ng with the subject “Unsubscribe”. We will stop sending newsletter updates and retain only the minimum suppression record needed to respect your choice.</p>
+        <h2>7. Lawful Basis, International Transfers and Your Rights</h2>
+        <p>We process personal data where needed to take steps at your request before a contract, perform a contract, meet legal obligations, pursue legitimate interests such as securing and operating our services, or on the basis of consent where required. Cloudflare, Resend and the Creative Studio AI provider may process data on infrastructure outside Nigeria. We take steps required by applicable law to protect information during international processing.</p>
+        <p>Under the Nigeria Data Protection Act 2023, and subject to applicable limits, you may request access to your data, correction, erasure, restriction of processing, object to certain processing, request portability where applicable, and withdraw consent where processing relies on consent. You may also lodge a complaint with the Nigeria Data Protection Commission. Contact hello@icongraphics.com.ng to exercise your rights.</p>
+        <h2>8. Contact</h2>
+        <p>For privacy questions, unsubscribe requests or data-rights requests, contact Rapheal Adebayo at <a href="mailto:hello@icongraphics.com.ng">hello@icongraphics.com.ng</a> or <a href="https://wa.me/2348086714454">+234 808 671 4454</a>. ICON GRAPHICS is based in Ilorin, Kwara State, Nigeria.</p>
       </article>
     </Layout>
   )
@@ -2274,7 +2267,7 @@ export function Terms() {
         </p>
         <h2>2. Payment Terms</h2>
         <p>
-          A <strong>50% mobilization deposit</strong> of the agreed quotation reserves project scheduling and establishes the creative direction. Work begins once the deposit is confirmed. The <strong>remaining 50% balance</strong> is due upon the client’s approval of the completed work and before final source files or production assets are handed over. For monthly recurring retainers (such as Social Media Management and Digital Marketing), fees are billed and payable in advance of each service cycle. Ad spend for digital advertising campaigns is funded separately by the client.
+          One-off projects are paid in two stages: <strong>50% deposit before work begins and 50% before final delivery</strong>. Monthly services are paid in advance each month. We accept NGN bank transfer, USD wire or bank transfer, Wise and invoice payment links. Advertising spend is paid separately by the client.
         </p>
         <h2>3. Intellectual Property and Usage Rights</h2>
         <p>
@@ -2282,7 +2275,7 @@ export function Terms() {
         </p>
         <h2>4. Revisions and Scope Adjustments</h2>
         <p>
-          Standard and Premium packages include between 2 and 3 structured rounds of revisions within the agreed brief. Revisions must align with the original project objectives. Any fundamental change of direction, scope expansion, or additional deliverables requested outside the signed agreement will be quoted separately before execution.
+          Basic packages include 1 revision round, Standard packages include 2 rounds and Premium packages include 3 rounds within the agreed brief. Revisions must align with the original project objectives. Any fundamental change of direction, scope expansion or additional deliverables outside the agreed scope will be quoted separately before execution.
         </p>
         <h2>5. Data and File Retention</h2>
         <p>
@@ -2290,7 +2283,7 @@ export function Terms() {
         </p>
         <h2>6. Cancellation and Project Delivery</h2>
         <p>
-          Because creative time, talent allocation, and preparatory work begin immediately upon scheduling, the 50% deposit is non-refundable. If a client pauses or cancels a project before delivery, ICON GRAPHICS will deliver all work completed up to the point of cancellation, and fees corresponding to completed milestones will apply.
+          If ICON GRAPHICS cancels a project or cannot deliver an agreed part of the work, the client receives a full refund of all money paid for the undelivered work. Any work already completed and delivered is handled according to the written project agreement. Client-requested cancellations are handled under the agreed scope and cancellation terms.
         </p>
         <h2>7. Governing Law and Jurisdiction</h2>
         <p>
