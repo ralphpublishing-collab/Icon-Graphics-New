@@ -718,7 +718,7 @@ export const processDescriptions = [
   'Discuss your audience, objectives, references, required deliverables and preferred deadline so the scope is clear from the outset.',
   'Receive a quotation based on the agreed deliverables and timeline, with the practical requirements confirmed before work begins.',
   'Confirm the scope, responsibilities, usage rights and approval process in a project agreement.',
-  'A 50% deposit confirms your project and schedule; the remaining 50% is paid before final delivery. Monthly services are paid in advance each month.',
+  'A 50% deposit confirms your project and schedule. Monthly services are paid in advance each month.',
   'Rapheal leads the creative direction and coordinates specialist collaborators or production resources when the brief requires them.',
   'Review the work and provide consolidated feedback. Basic packages include 1 revision round, Standard packages include 2 rounds and Premium packages include 3 rounds.',
   'Once you approve the completed work, settle the remaining 50% balance before final source files and deliverables are handed over.',
@@ -749,7 +749,7 @@ export const packages = services.map((service) => ({
 export const faqs = [
   [
     'What exactly does ICON GRAPHICS do?',
-    'ICON GRAPHICS is a founder-led creative, media and digital solutions agency offering nine core services: Branding & Graphic Design, Photography, Video Production, Website Design, Social Media Management, Digital Marketing, Writing & Copywriting, Business Documentation, and Audio Production. Clients work directly with Founder & Creative Director Rapheal Adebayo, supported by specialist collaborators and production resources when a project spans multiple disciplines. One creative partner, with the right expertise for the brief.',
+    'ICON GRAPHICS is a founder-led creative, media and digital solutions agency offering nine core services: Branding & Graphic Design, Photography & Photo Editing, Video Production & Editing, Website Design & Development, Social Media Management & Content Creation, Digital Marketing, Writing & Copywriting, Business Documentation, and Audio Production. Clients work directly with Founder & Creative Director Rapheal Adebayo, supported by specialist collaborators and production resources when a project spans multiple disciplines. One creative partner, with the right expertise for the brief.',
   ],
   [
     'Do you work with clients outside of Nigeria?',
