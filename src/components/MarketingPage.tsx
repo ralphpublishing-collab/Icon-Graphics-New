@@ -410,18 +410,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
-      <WA className="floating-wa" ariaLabel="Chat on WhatsApp">
-        <svg
-          viewBox="0 0 24 24"
-          width="32"
-          height="32"
-          fill="#ffffff"
-          aria-hidden="true"
-          className="wa-icon"
-        >
-          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.14l-.3-.18-3.12.82.83-3.04-.2-.32a8.196 8.196 0 01-1.25-4.38c0-4.54 3.69-8.24 8.24-8.24m-3.5 3.77c-.16 0-.43.06-.65.3-.22.23-.84.82-.84 2.01s.87 2.33.99 2.49c.12.16 1.69 2.58 4.17 3.55 1.66.65 2.32.46 2.87.41.73-.07 1.9-.71 2.14-1.39.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34-.29-.15-1.71-.85-1.97-.94-.26-.09-.45-.14-.64.15-.19.29-.73.94-.89 1.13-.16.19-.33.21-.62.07-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.63-1.56-.88-2.14-.24-.57-.48-.49-.65-.5z" />
-        </svg>
-      </WA>
+      
     </>
   )
 }
@@ -1076,12 +1065,7 @@ export function Home() {
           <p>
             Based in Ilorin, Kwara State, Nigeria, ICON GRAPHICS is a founder-led creative, media and digital solutions agency serving ambitious businesses across Nigeria and worldwide.
           </p>
-          <div className="hero-buttons">
-            <a className="button yellow" href="/request-a-quote/">
-              Request a Quote
-            </a>
-            <WA className="button outline">WhatsApp</WA>
-          </div>
+          <p className="hero-cta-note">Use the Request a Quote or WhatsApp actions in the header to start a conversation.</p>
         </div>
         <div className="hero-showreel-wrap">
           <Showreel />
