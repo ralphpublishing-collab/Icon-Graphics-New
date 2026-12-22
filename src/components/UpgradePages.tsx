@@ -356,7 +356,7 @@ export function BusinessPolicy({ delivery = false }: { delivery?: boolean }) {
         ],
         [
           'Client Materials, Feedback & Revisions',
-          'Standard and Premium packages include 2 to 3 rounds of revisions within the agreed scope. Timely feedback and approvals ensure milestone momentum. Any substantial scope changes or additional features will be quoted separately before work begins.',
+          'Basic packages include 1 revision round, Standard packages include 2 rounds, and Premium packages include 3 rounds within the agreed scope. Timely feedback and approvals ensure milestone momentum. Any substantial scope changes or additional features will be quoted separately before work begins.',
         ],
         [
           'Final Review & File Handover',
@@ -374,7 +374,7 @@ export function BusinessPolicy({ delivery = false }: { delivery?: boolean }) {
     : [
         [
           'Deposit & Booking Confirmation',
-          'A 50% non-refundable deposit is required to confirm a project booking and reserve creative production schedule. Quotes and brief discussions remain non-binding until the deposit has been received and confirmed.',
+          'One-off projects are confirmed with a 50% deposit before work begins. The remaining 50% is due before final delivery. Monthly services are paid in advance at the start of each month.',
         ],
         [
           'Requesting a Project Cancellation',
@@ -382,7 +382,7 @@ export function BusinessPolicy({ delivery = false }: { delivery?: boolean }) {
         ],
         [
           'Refund Policy & Work Undertaken',
-          'Because creative resources and scheduled calendar hours are dedicated upon project confirmation, the initial 50% deposit is non-refundable. For cancellations requested during active production, any unbilled hours or completed milestones will be reconciled honestly based on the project agreement.',
+          'If ICON GRAPHICS cancels a project or cannot deliver an agreed part of the work, the client receives a full refund of all money paid for the undelivered work. Completed and accepted deliverables are handled according to the written project agreement. Client-requested cancellations are handled under that agreement.',
         ],
         [
           'Pauses, Changes & Postponements',
@@ -415,7 +415,7 @@ export function BusinessPolicy({ delivery = false }: { delivery?: boolean }) {
         <div className="review-note">
           <h3>Client Agreement & Scope Alignment</h3>
           <p style={{ color: '#c4c7d0' }}>
-            Standard payment structure requires a 50% deposit before commencement and 50% before final delivery. Copyright transfers upon full payment. Portfolio display rights are retained by ICON GRAPHICS. Contact Rapheal to confirm any special project requirements before commencing.
+            One-off projects require a 50% deposit before commencement and the remaining 50% before final delivery. Monthly services are paid in advance each month. Copyright transfers upon full payment. Portfolio display rights are retained by ICON GRAPHICS. Contact Rapheal to confirm any special project requirements before commencing.
           </p>
         </div>
         <div style={{ marginTop: '30px' }}>
