@@ -2274,7 +2274,7 @@ export function Terms() {
         description="Official commercial terms, payment milestones, usage rights, and engagement conditions for ICON GRAPHICS."
       />
       <article className="legal wrap">
-        <p>Last updated: November 2026</p>
+        <p>Last updated: December 2026</p>
         <h2>1. Scope and Agreement</h2>
         <p>
           These Terms of Service govern all creative, media, and digital services provided by ICON GRAPHICS (led by Rapheal Adebayo, Founder & Creative Director) to clients worldwide. Engaging our services or submitting a project agreement constitutes full acceptance of these terms.
