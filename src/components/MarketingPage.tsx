@@ -366,6 +366,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="wrap footer-newsletter-row">
           <NewsletterSignup />
         </div>
+        <div className="wrap footer-review-row">
+          <div><strong>Enjoyed working with ICON GRAPHICS?</strong><p>Your feedback helps other businesses discover our creative services and helps us keep improving.</p></div>
+          <a className="button outline" href="https://g.page/r/CXLqh68-W9BMEBM/review" target="_blank" rel="noopener noreferrer">Write a Google Review</a>
+        </div>
         <div className="wrap footer-bottom">
           <span>© 2026 ICON GRAPHICS. All Rights Reserved.</span>
           <div>
@@ -1069,6 +1073,22 @@ export function Home() {
         </div>
       </section>
       <AboutFounderSection />
+      <section className="section creative-studio-section" aria-labelledby="creative-studio-title">
+        <div className="wrap creative-studio-grid">
+          <div className="creative-studio-copy">
+            <Label>THE ICON CREATIVE STUDIO</Label>
+            <h2 id="creative-studio-title">A creative space for <em>ideas that move people.</em></h2>
+            <p className="large-copy">Our studio brings strategy, design and production together, giving each project a clear creative direction from the first idea to the final output.</p>
+            <p>Whether you need a brand identity, a polished campaign, professional photography, a compelling video or a website that works across devices, we build the right creative process around your brief.</p>
+            <div className="hero-buttons"><a className="button yellow" href="/portfolio">Explore Studio Work</a><a className="button outline" href="/request-a-quote">Start a Studio Project</a></div>
+          </div>
+          <div className="creative-studio-panel">
+            <div><span>01</span><strong>Discover</strong><p>Understand your audience, goals and creative challenge.</p></div>
+            <div><span>02</span><strong>Develop</strong><p>Shape the concept, visual direction and production plan.</p></div>
+            <div><span>03</span><strong>Deliver</strong><p>Refine the work and prepare the agreed final assets.</p></div>
+          </div>
+        </div>
+      </section>
       <ServicesOverview />
       <IconDifference />
       <Testimonials />
@@ -1178,7 +1198,7 @@ function TeamSection() {
           <Label>OUR PEOPLE</Label>
           <h2 id="team-title">Meet the <em>team.</em></h2>
           <p className="large-copy">
-            A focused team bringing together digital communication, creative production and client coordination.
+            Our work is supported by specialists across digital communication, creative production and client coordination. Each person contributes a defined area of expertise while working toward one consistent client experience.
           </p>
         </div>
         <div className="team-members-grid">
@@ -1217,10 +1237,10 @@ export function About() {
           </div>
           <div>
             <p className="large-copy">
-              ICON GRAPHICS is a founder-led creative, media and digital solutions business based in Nigeria and working with clients locally and internationally.
+              ICON GRAPHICS is a founder-led creative, media and digital solutions company based in Nigeria, serving businesses, organisations, entrepreneurs and individuals locally and internationally.
             </p>
             <p>
-              We bring brand design, photography, video, websites, content and communication support together in one coordinated service. Each project begins with understanding the client’s objective and the audience the work needs to reach.
+              We help clients present their ideas professionally, communicate with confidence and build stronger connections with the people they want to reach. Our work spans brand identity, graphic design, photography, video production, website development, social media content, digital marketing, copywriting, business documentation and audio production. Rather than treating every service as an isolated task, we look at the wider purpose behind the request, recommend a suitable combination of support and keep the project focused on its intended outcome.
             </p>
           </div>
         </div>
@@ -1237,15 +1257,15 @@ export function About() {
           <div className="values-grid">
             <article>
               <h3>Our Vision</h3>
-              <p>To become a trusted creative, media and digital partner recognised for helping people and organisations communicate with clarity and connect meaningfully with their audiences.</p>
+              <p>To build ICON GRAPHICS into a trusted creative and digital partner, known for thoughtful ideas, dependable execution and work that helps people and organisations communicate clearly, grow their presence and connect meaningfully with their audiences.</p>
             </article>
             <article>
               <h3>Our Mission</h3>
-              <p>To turn client goals into effective creative solutions through thoughtful design, media production, digital experiences and purposeful communication.</p>
+              <p>To understand each client’s objectives and translate them into effective creative solutions through strategic design, professional media production, functional digital experiences and purposeful communication, delivered with care, clarity and accountability.</p>
             </article>
             <article>
               <h3>Our Values</h3>
-              <p>Integrity, creativity, excellence, respect, reliability and a commitment to continuous improvement guide our decisions and relationships.</p>
+              <p>Integrity in our dealings, creativity in our thinking, excellence in our execution, respect for every client, reliability in our commitments and continuous improvement in our craft guide our decisions and relationships.</p>
             </article>
           </div>
         </div>
@@ -1280,8 +1300,8 @@ export function About() {
             <h2>Clear expectations. <em>Considered delivery.</em></h2>
           </div>
           <div>
-            <p className="large-copy">We listen, clarify the brief and agree on the scope before work begins.</p>
-            <p>Throughout the project, we keep communication practical and progress aligned with the agreed deliverables. We review the work before handover and discuss any project-specific requirements in advance.</p>
+            <p className="large-copy">Every engagement begins with a conversation about your goals, audience, expectations, available materials and preferred timeline. We clarify the brief, recommend a suitable direction and agree on deliverables, responsibilities, budget and schedule before production begins.</p>
+            <p>During production, we maintain communication, share work for review at agreed stages and use your consolidated feedback to guide revisions. Before handover, we check the final deliverables against the agreed scope and confirm the files, formats and usage requirements.</p>
             <a className="text-link" href="/how-we-work">See how our project process works</a>
           </div>
         </div>
