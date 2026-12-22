@@ -398,7 +398,7 @@ export function BusinessPolicy({ delivery = false }: { delivery?: boolean }) {
       />
       <article className="legal wrap">
         <p style={{ color: '#a4a8b4', marginBottom: '24px' }}>
-          Official studio policy · Governed by the laws of the Federal Republic of Nigeria.
+          Last updated: December 2026 · Official studio policy · Governed by the laws of the Federal Republic of Nigeria.
         </p>
         {sections.map(([title, copy]) => (
           <section key={title} style={{ marginTop: '30px' }}>
