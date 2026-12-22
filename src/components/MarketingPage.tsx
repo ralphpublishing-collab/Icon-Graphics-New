@@ -1785,8 +1785,12 @@ export function Services() {
                         </span>
                       </div>
                       <div className="tier-price-row">
-                        <span className="tier-price-ngn">Quoted to scope</span>
+                        <span className="tier-price-ngn">{tier.priceNgn}</span>
+                        <span className="tier-price-usd">USD quoted separately</span>
                       </div>
+                      <p className="tier-billing-label">
+                        {tier.billing === 'per month' ? 'Monthly retainer · paid in advance' : 'One-time project · 50% deposit / 50% before delivery'}
+                      </p>
                       <p className="tier-desc">{tier.description}</p>
                     </div>
                     <WA
