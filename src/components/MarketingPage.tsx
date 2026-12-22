@@ -1686,12 +1686,10 @@ export function ServicePreview({
   const href = '/creative-studio/'
   return (
     <article className="project-card service-preview-card">
-      {id === 'video' ? (
-        <div className="project-image">
+      <a href={href} className="project-image">
+        {id === 'video' ? (
           <VideoPreview label={meta.label} />
-        </div>
-      ) : (
-        <a href={href} className="project-image">
+        ) : (
           <div
             className={'art svc-visual svc-' + id}
             role="img"
@@ -1699,9 +1697,9 @@ export function ServicePreview({
           >
             <PreviewVisual id={id} />
           </div>
-          <span className="concept-pill">ILLUSTRATIVE MOCKUP</span>
-        </a>
-      )}
+        )}
+        <span className="concept-pill">ILLUSTRATIVE MOCKUP · NOT CLIENT WORK</span>
+      </a>
       <div className="project-info">
         <div>
           <p>{title}</p>
