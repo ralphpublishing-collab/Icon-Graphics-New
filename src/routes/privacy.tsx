@@ -12,9 +12,7 @@ export const Route = createFileRoute('/privacy')({
       },
       { property: 'og:title', content: 'Privacy Policy | ICON GRAPHICS' },
       {
-        property: 'og:description',
-        content:
-          'How ICON GRAPHICS handles website enquiry information, form submissions and privacy requests.',
+        property: 'og:description', content: 'How ICON GRAPHICS handles project enquiries, newsletter subscriptions, reference files and AI-assisted Creative Studio inputs under the Nigeria Data Protection Act 2023.',
       },
     ],
     links: [{ rel: 'canonical', href: 'https://icongraphics.com.ng/privacy/' }],
