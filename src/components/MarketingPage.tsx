@@ -1207,7 +1207,7 @@ export function About() {
       <PageHero
         label="ABOUT ICON GRAPHICS"
         title="Creative, media and digital solutions with purpose."
-        description="We help businesses, organisations and individuals express their value, communicate clearly and build meaningful connections through considered creative work."
+        description="A founder-led creative studio based in Nigeria, partnering with clients locally and internationally."
       />
       <section className="section light">
         <div className="wrap about-grid">
@@ -1296,7 +1296,6 @@ export function About() {
           <div>
             <p className="large-copy">We treat every brief with attention, respect and a clear understanding of the client’s needs.</p>
             <p>We communicate honestly, work within the agreed scope, handle project information responsibly and focus on delivering work that serves its intended purpose.</p>
-            <a className="button yellow" href="/request-a-quote">Discuss a project</a>
           </div>
         </div>
       </section>
