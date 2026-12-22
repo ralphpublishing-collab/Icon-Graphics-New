@@ -41,10 +41,6 @@ function Showreel() {
           <img
             className="showreel-bg"
             src={remoteImage(SHOWREEL_BG, 1200)}
-            srcSet={[640, 960, 1400]
-              .map((w) => remoteImage(SHOWREEL_BG, w) + ' ' + w + 'w')
-              .join(', ')}
-            sizes="(max-width: 768px) 100vw, 45vw"
             alt=""
             width={1200}
             height={800}
@@ -1463,10 +1459,6 @@ function PreviewPhoto({
     <img
       className={className}
       src={remoteImage(url, 1000)}
-      srcSet={[560, 800, 1200]
-        .map((w) => remoteImage(url, w) + ' ' + w + 'w')
-        .join(', ')}
-      sizes="(max-width: 768px) 100vw, 45vw"
       alt=""
       width={1000}
       height={700}
