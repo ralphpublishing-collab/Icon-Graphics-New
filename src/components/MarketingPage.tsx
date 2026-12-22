@@ -138,6 +138,7 @@ export function NewsletterSignup() {
       const formData = new FormData()
       formData.append('form-name', 'newsletter')
       formData.append('email', email)
+      formData.append('consent', 'agreed')
       const response = await fetch('https://forms-api.icongraphics.com.ng/', {
         method: 'POST',
         body: formData,
@@ -171,6 +172,10 @@ export function NewsletterSignup() {
         <>
           {newsletterError && <p role="alert" style={{ color: '#ff8a8a', fontSize: '13px', marginBottom: '10px' }}>{newsletterError}</p>}
           <form onSubmit={handleNewsletter} style={{ display: 'flex', gap: '8px', maxWidth: '440px', flexWrap: 'wrap' }}>
+          <label className="newsletter-consent">
+            <input type="checkbox" name="consent" value="agreed" required />
+            <span>I agree to receive ICON GRAPHICS newsletter updates. I can unsubscribe at any time.</span>
+          </label>
           <input
             type="email"
             name="email"
