@@ -284,11 +284,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="wrap nav">
           <Logo />
           <button
+            type="button"
             className="menu-toggle"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="main-nav"
-            aria-label={open ? 'Close' : 'Menu'}
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           >
             {open ? 'Close ×' : 'Menu ☰'}
           </button>
@@ -304,17 +305,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
               ['Creative Studio', '/creative-studio/'],
               ['Portfolio', '/portfolio/'],
               ['Pricing', '/pricing/'],
-              ['How We Work', '/how-we-work/'],
-              ['Insights', '/insights/'],
               ['Contact', '/contact/'],
             ].map(([label, url]) => (
-              <a href={url} key={url}>
+              <a href={url} key={url} onClick={() => setOpen(false)}>
                 {label}
               </a>
             ))}
-            <a className="button yellow small" href="/request-a-quote/">
+            <a className="button yellow small nav-quote" href="/request-a-quote/">
               Request a Quote
             </a>
+            <WA className="button outline small nav-whatsapp" ariaLabel="WhatsApp ICON GRAPHICS">
+              WhatsApp
+            </WA>
           </nav>
         </div>
       </header>
@@ -329,13 +331,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
               Let’s make it <em>iconic.</em>
             </h2>
             <a className="button yellow cta-project-link" href="/request-a-quote/">
-              <GradientSpark size={20} />
-              <span>Start a Project</span>
+              <span>Request a Quote</span>
             </a>
           </div>
           <div className="cta-bottom">
             <p>Bring the idea. We’ll bring the creative thinking.</p>
-            <WA className="text-link">Start a conversation</WA>
+            <WA className="text-link">WhatsApp</WA>
           </div>
         </div>
       </section>
@@ -1022,10 +1023,7 @@ export function FAQ() {
               <div>
                 {category.items.map(([q, a]) => (
                   <details key={q}>
-                    <summary>
-                      {q}
-                      <span>+</span>
-                    </summary>
+                    <summary>{q}</summary>
                     <p>{a}</p>
                   </details>
                 ))}
@@ -1072,18 +1070,14 @@ export function Home() {
             <em>command trust.</em>
           </h1>
           <p>
-            Based in Ilorin, Kwara State, ICON GRAPHICS delivers branding, video production,
-            web design and creative media for ambitious businesses across Nigeria and worldwide.
+            Based in Ilorin, Kwara State, Nigeria, ICON GRAPHICS is a founder-led creative, media and digital solutions agency serving ambitious businesses across Nigeria and worldwide.
           </p>
           <div className="hero-buttons">
-            <a className="button yellow" href="/portfolio/">
-              View Our Portfolio
+            <a className="button yellow" href="/request-a-quote/">
+              Request a Quote
             </a>
-            <a className="button outline" href="/request-a-quote/">
-              Request a Custom Quote
-            </a>
+            <WA className="button outline">WhatsApp</WA>
           </div>
-          <WA className="hero-whatsapp">Let’s Discuss Your Project</WA>
         </div>
         <div className="hero-showreel-wrap">
           <Showreel />
@@ -1166,11 +1160,27 @@ export function Home() {
           </a>
         </div>
       </section>
-      <AboutFounderSection />
+      <section className="section founder-home-summary">
+        <div className="wrap founder-home-summary-inner">
+          <div>
+            <Label>FOUNDER-LED DIRECTION</Label>
+            <h2>Work directly with <em>Rapheal Adebayo.</em></h2>
+            <p>Rapheal leads creative direction and remains your direct point of contact from the first discussion through delivery.</p>
+          </div>
+          <a className="button outline" href="/founder/">Meet the Founder</a>
+        </div>
+      </section>
       <ServicesOverview />
       <IconDifference />
       <Testimonials />
-      <Process />
+      <section className="section light process-home-summary">
+        <div className="wrap">
+          <Label>HOW WE WORK</Label>
+          <h2>A clear process. <em>Thoughtful delivery.</em></h2>
+          <p>We clarify your brief, agree the scope and timeline, create, review and deliver against the approved project plan.</p>
+          <a className="button dark" href="/how-we-work/">Explore our 8-step process</a>
+        </div>
+      </section>
       <section className="section light">
         <div className="wrap next-step-grid">
           <div>
@@ -1292,7 +1302,14 @@ export function About() {
           ))}
         </div>
       </section>
-      <AboutFounderSection photo="/optimized/img/rapheal-adebayo-about.webp" />
+      <section className="section founder-about-summary">
+        <div className="wrap">
+          <Label>FOUNDER & CREATIVE DIRECTOR</Label>
+          <h2>Rapheal Adebayo</h2>
+          <p>Rapheal leads ICON GRAPHICS’ creative direction and client relationships. Read his full background and approach on the founder page.</p>
+          <a className="text-link" href="/founder/">Read the founder’s story</a>
+        </div>
+      </section>
       <Why />
     </Layout>
   )
@@ -1658,7 +1675,7 @@ export function ServicePreview({
   if (!(serviceId in PREVIEW_PHOTOS)) return null
   const id = serviceId as PreviewId
   const meta = PREVIEW_META[id]
-  const href = '/portfolio?category=' + id
+  const href = '/creative-studio/'
   return (
     <article className="project-card service-preview-card">
       {id === 'video' ? (
@@ -1785,14 +1802,21 @@ export function Services() {
               {(() => {
                 const project = projects.find((p) => p.category === s.id)
                 return project ? (
-                  <ProjectCard project={project} />
+                  <>
+                    <ProjectCard project={project} />
+                    <a className="text-link" href={'/portfolio/?category=' + s.id}>
+                      Explore this client case study
+                    </a>
+                  </>
                 ) : (
-                  <ServicePreview serviceId={s.id} title={s.title} />
+                  <div className="service-concept-wrap">
+                    <ServicePreview serviceId={s.id} title={s.title} />
+                    <a className="text-link" href="/creative-studio/">
+                      Explore illustrative concepts in Creative Studio
+                    </a>
+                  </div>
                 )
               })()}
-              <a className="text-link" href={'/portfolio?category=' + s.id}>
-                Explore this portfolio category
-              </a>
             </div>
           </div>
         </section>
@@ -1820,9 +1844,7 @@ export function Portfolio({
     services.some((s) => s.id === initialFilter) ? initialFilter : 'all',
   )
   const displayableProjects = projects
-  const activeServices = services.filter((s) =>
-    displayableProjects.some((p) => p.category === s.id),
-  )
+  const activeServices = services
   return (
     <Layout>
       <PageHero
@@ -1877,6 +1899,13 @@ export function Portfolio({
                 <ProjectCard key={p.id} project={p} />
               ))}
           </div>
+          {filter !== 'all' && !displayableProjects.some((p) => p.category === filter) && (
+            <div className="editorial-empty" role="status">
+              <h2>No published client case study in this discipline yet.</h2>
+              <p>Explore illustrative directions in Creative Studio, or contact us to discuss a project in this area.</p>
+              <a href="/creative-studio/" className="button yellow">Explore Creative Studio</a>
+            </div>
+          )}
 
           <div
             style={{
