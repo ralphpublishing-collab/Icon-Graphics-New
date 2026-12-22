@@ -104,7 +104,7 @@ export const services: ServiceDetail[] = [
         priceNgn: '₦3,000',
         priceUsd: 'USD quoted separately',
         billing: 'one-time',
-        description: 'Single flyer or document.',
+        description: 'Simple single flyer or document design.'
       },
       {
         name: 'Standard',
@@ -144,7 +144,7 @@ export const services: ServiceDetail[] = [
         priceNgn: '₦3,000',
         priceUsd: 'USD quoted separately',
         billing: 'one-time',
-        description: 'Basic retouching per image.',
+        description: 'Basic retouching of one image.'
       },
       {
         name: 'Standard',
@@ -333,7 +333,7 @@ export const services: ServiceDetail[] = [
         priceNgn: '₦3,000',
         priceUsd: 'USD quoted separately',
         billing: 'one-time',
-        description: 'Pack of 5 Social Media Captions.',
+        description: 'Basic social media caption pack of five captions.'
       },
       {
         name: 'Standard',
@@ -371,7 +371,7 @@ export const services: ServiceDetail[] = [
         priceNgn: '₦3,000',
         priceUsd: 'USD quoted separately',
         billing: 'one-time',
-        description: 'CV/Resume Revamp.',
+        description: 'Basic CV or resume refresh.'
       },
       {
         name: 'Standard',
@@ -408,7 +408,7 @@ export const services: ServiceDetail[] = [
         priceNgn: '₦3,000',
         priceUsd: 'USD quoted separately',
         billing: 'one-time',
-        description: 'Audio Cleanup up to 5 minutes.',
+        description: 'Basic audio cleanup up to five minutes.'
       },
       {
         name: 'Standard',
@@ -429,7 +429,7 @@ export const services: ServiceDetail[] = [
 ]
 
 export const pricingDisclaimer =
-  'Basic, Standard and Premium packages are scoped around agreed deliverables and timelines. Eligible single-asset tasks start from ₦3,000. International clients receive a separate USD quotation at invoicing; larger brand identity, website, video production and corporate documentation projects are custom-quoted within 24 hours. Ad spend for digital marketing is funded separately by the client.'
+  'Basic, Standard and Premium packages are scoped around agreed deliverables and timelines. The ₦3,000 entry point applies only to clearly defined, simple Basic tasks such as one flyer, one-image retouching, a small caption pack, a basic CV refresh or audio cleanup up to five minutes. Multi-asset work and larger brand identity, website, video production and corporate documentation projects are individually scoped and quoted. International clients receive a separate USD quotation at invoicing. Ad spend for digital marketing is funded separately by the client.'
 
 export type Project = {
   id: string
@@ -766,15 +766,15 @@ export const processDescriptions = [
 ]
 
 export const packagePrices: Record<string, string> = {
-  branding: 'From ₦3,000 · USD quoted separately',
-  photography: 'From ₦3,000 · USD quoted separately',
+  branding: 'Simple single-asset Basic design from ₦3,000 · USD quoted separately',
+  photography: 'Basic retouching of one image from ₦3,000 · USD quoted separately',
   video: 'From ₦5,000 · USD quoted separately',
   web: 'From ₦40,000 · USD quoted separately',
   social: 'From ₦20,000 · USD quoted separately per month',
   marketing: 'From ₦15,000 · USD quoted separately',
-  writing: 'From ₦3,000 · USD quoted separately',
-  documentation: 'From ₦3,000 · USD quoted separately',
-  audio: 'From ₦3,000 · USD quoted separately',
+  writing: 'Basic single-task copy or caption work from ₦3,000 · USD quoted separately',
+  documentation: 'Basic CV or document refresh from ₦3,000 · USD quoted separately',
+  audio: 'Basic audio cleanup up to five minutes from ₦3,000 · USD quoted separately',
 }
 
 export const packages = services.map((service) => ({
@@ -798,7 +798,7 @@ export const faqs = [
   ],
   [
     'How much do your services cost?',
-    'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Eligible single-asset tasks start from ₦3,000; international USD quotations are provided separately at invoicing. Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
+    'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. The ₦3,000 entry point applies only to simple, clearly defined Basic tasks such as a single flyer, one-image retouching, a small caption pack, a basic CV refresh or audio cleanup up to five minutes. Multi-asset work and larger brand identity, website, video production and corporate documentation projects are individually scoped and quoted. International USD quotations are provided separately at invoicing.',
   ],
   [
     'How do I pay for my project?',
@@ -850,7 +850,7 @@ export const faqCategories: FAQCategory[] = [
     items: [
       [
         'How much do your services cost?',
-        'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Eligible single-asset tasks start from ₦3,000; international USD quotations are provided separately at invoicing. Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
+        'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. The ₦3,000 entry point applies only to simple, clearly defined Basic tasks such as a single flyer, one-image retouching, a small caption pack, a basic CV refresh or audio cleanup up to five minutes. Multi-asset work and larger brand identity, website, video production and corporate documentation projects are individually scoped and quoted. International USD quotations are provided separately at invoicing.',
       ],
       [
         'How do I pay for my project?',
