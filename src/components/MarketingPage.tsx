@@ -827,50 +827,6 @@ export function AboutFounderSection({
     </section>
   )
 }
-function Why() {
-  return (
-    <section className="section why">
-      <div className="wrap">
-        <div className="section-heading">
-          <div>
-            <Label>THE ICON GRAPHICS DIFFERENCE</Label>
-            <h2>
-              Good design is thoughtful.
-              <br />
-              <em>So is good collaboration.</em>
-            </h2>
-          </div>
-        </div>
-        <div className="why-grid">
-          {[
-            [
-              'Creative breadth',
-              'Nine connected creative and digital capabilities, with a considered approach to each brief.',
-            ],
-            [
-              'A direct connection',
-              'Speak directly with the founder responsible for creative direction and delivery.',
-            ],
-            [
-              'Your brand, considered',
-              'Attention to detail and creative problem solving grounded in your goals and audience.',
-            ],
-            [
-              'Clarity at every step',
-              'A clear project journey for businesses, individuals and organisations, in Nigeria and internationally.',
-            ],
-          ].map(([t, d], i) => (
-            <div key={t}>
-              <span>0{i + 1} /</span>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
 export function Process() {
   return (
     <section className="section light">
