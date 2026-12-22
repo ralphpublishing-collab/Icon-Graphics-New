@@ -660,6 +660,7 @@ export const testimonials = [
     role: 'Founder & Fashion Designer',
     brand: 'Erin Fashion World',
     location: 'Ilorin, Nigeria',
+    projectId: 'erin-fashion-world',
     quote:
       'The identity captures exactly what we wanted Erin Fashion World to represent. Our luxury thrift brand now has a distinctive mark and a visual style that helps us stand out to fashion buyers.',
   },
@@ -668,6 +669,7 @@ export const testimonials = [
     role: 'Founder',
     brand: 'Lewa Glam Beauty Empire',
     location: 'Offa, Nigeria',
+    projectId: 'lewa-glam-beauty-empire',
     quote:
       'The flyer makes our beauty services easy to understand at a glance, while the social media visuals give us a consistent way to promote the business. We have seen more clients making enquiries about our services.',
   },
@@ -676,6 +678,7 @@ export const testimonials = [
     role: 'Founder',
     brand: 'Opeyemi Beauty Touch / Collections',
     location: 'Ilorin, Nigeria',
+    projectId: 'opeyemi-beauty-touch',
     quote:
       'Our brochure presents the services and packages clearly, and the business cards carry that same elegant feel. Both pieces are well suited to the bridal glam and photoshoot clients we serve.',
   },
@@ -684,6 +687,7 @@ export const testimonials = [
     role: 'Operations Lead',
     brand: 'Global Trade Connect',
     location: 'United Kingdom',
+    projectId: 'global-trade-connect',
     quote:
       'The pitch decks, business proposals and corporate profile layouts give our export-focused projects a much clearer presentation. Communication was straightforward throughout, and the finished work meets the international standards we need.',
   },
@@ -692,6 +696,7 @@ export const testimonials = [
     role: 'Brand Manager',
     brand: 'Nova Global Brands',
     location: 'United States',
+    projectId: 'nova-global-brands',
     quote:
       'The packaging and digital campaign graphics brought our Africa-focused product line together with a strong, consistent look. The work was handled with care and delivered on schedule, which made the process easy for our team.',
   },
@@ -713,9 +718,9 @@ export const processDescriptions = [
   'Discuss your audience, objectives, references, required deliverables and preferred deadline so the scope is clear from the outset.',
   'Receive a quotation based on the agreed deliverables and timeline, with the practical requirements confirmed before work begins.',
   'Confirm the scope, responsibilities, usage rights and approval process in a project agreement.',
-  'A 50% mobilization deposit locks in your project schedule and creative direction.',
+  'A 50% deposit confirms your project and schedule; the remaining 50% is paid before final delivery. Monthly services are paid in advance each month.',
   'Rapheal leads the creative direction and coordinates specialist collaborators or production resources when the brief requires them.',
-  'Review the work and provide consolidated feedback. Standard and Premium packages include 2 to 3 rounds of revisions.',
+  'Review the work and provide consolidated feedback. Basic packages include 1 revision round, Standard packages include 2 rounds and Premium packages include 3 rounds.',
   'Once you approve the completed work, settle the remaining 50% balance before final source files and deliverables are handed over.',
 ]
 
@@ -752,7 +757,7 @@ export const faqs = [
   ],
   [
     'How much do your services cost?',
-    'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Quick single-asset graphic tasks start from ₦3,000 for eligible single-asset tasks; international USD quotations are provided separately at invoicing. Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
+    'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Eligible single-asset tasks start from ₦3,000; international USD quotations are provided separately at invoicing. Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
   ],
   [
     'How do I pay for my project?',
@@ -795,7 +800,7 @@ export const faqCategories: FAQCategory[] = [
       ],
       [
         'Do you work with clients outside of Nigeria?',
-        'Yes, absolutely. We are based in Nigeria but create beyond borders. We work with international clients and accept payments in both Naira (₦) and US Dollars ($).',
+        'Yes, absolutely. We are based in Nigeria but create beyond borders. We work with international clients and accept NGN bank transfer, USD wire or bank transfer, Wise and invoice payment links.',
       ],
     ],
   },
@@ -804,11 +809,11 @@ export const faqCategories: FAQCategory[] = [
     items: [
       [
         'How much do your services cost?',
-        'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Quick single-asset graphic tasks start from ₦3,000 for eligible single-asset tasks; international USD quotations are provided separately at invoicing. Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
+        'Pricing is scoped by deliverables and timeline across Basic, Standard and Premium packages for all nine services. Eligible single-asset tasks start from ₦3,000; international USD quotations are provided separately at invoicing. Full brand identities, websites, video productions and corporate documentation packages are custom-quoted within 24 hours after we understand your brief.',
       ],
       [
         'How do I pay for my project?',
-        'Projects begin with a 50% mobilization deposit to reserve scheduling and establish the creative direction. The remaining 50% balance is due upon your approval of the completed work and before final source-file handover. We accept NGN bank transfers and international USD payments, including wire or bank transfer, Wise and invoice payment links.',
+        'One-off projects are paid 50% before work begins and 50% before final delivery. Monthly services are paid in advance each month. We accept NGN bank transfer, USD wire or bank transfer, Wise and invoice payment links.',
       ],
     ],
   },
