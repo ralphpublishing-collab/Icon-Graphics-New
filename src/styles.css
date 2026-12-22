@@ -6223,3 +6223,18 @@ img, video, iframe {
     transition-duration: .01ms !important;
   }
 }
+
+.newsletter-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: 1 1 100%;
+  color: #b9bbc2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.newsletter-consent input {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  accent-color: #65dbed;
+}
