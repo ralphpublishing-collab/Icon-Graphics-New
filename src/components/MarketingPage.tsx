@@ -1190,20 +1190,25 @@ export function PageHero({
 function TeamSection() {
   const members = [
     {
-      name: 'Naomi Adeyemi',
-      role: 'Client Relations & Communications Manager',
+      name: 'Olamilekan Jamiu',
+      role: 'Digital Marketing & Brand Communications Specialist',
       focus:
-        'Supports client communication, enquiry coordination and relationship management, helping each project move forward with clarity and responsiveness.',
-      initials: 'NA',
-      image: '/img/naomi-adeyemi.jpg',
+        'Supports digital campaigns, brand communication and online visibility, helping connect the ICON GRAPHICS brand and its clients with the right audiences through thoughtful marketing strategy.',
+      initials: 'OJ',
     },
     {
-      name: 'Samuel Balogun',
-      role: 'Digital Operations & Project Manager',
+      name: 'Emmanuel Adebayo',
+      role: 'Creative Media & Production Specialist',
       focus:
-        'Coordinates digital operations and project workflows, supporting organised delivery, clear task tracking and smooth collaboration across creative and digital projects.',
-      initials: 'SB',
-      image: '/img/samuel-balogun.jpg',
+        'Contributes to photography, video production, editing and multimedia content, helping turn ideas and brand stories into engaging visual experiences.',
+      initials: 'EA',
+    },
+    {
+      name: 'Naomi Oladele',
+      role: 'Client Relations & Project Coordination Specialist',
+      focus:
+        'Supports client communication, enquiry coordination and project follow-up, helping keep collaborations organised and the delivery process clear.',
+      initials: 'NO',
     },
   ]
   return (
@@ -1213,26 +1218,17 @@ function TeamSection() {
           <Label>THE PEOPLE BEHIND THE WORK</Label>
           <h2 id="team-title">A team built around <em>good ideas.</em></h2>
           <p className="large-copy">
-            Meet the people supporting client relationships, project coordination and digital operations at ICON GRAPHICS.
+            Meet the people supporting brand communication, creative production and client relationships at ICON GRAPHICS.
           </p>
         </div>
         <div className="values-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))' }}>
           {members.map((member) => (
-            <article key={member.name} className="team-member-card" style={{ display: 'flex', alignItems: 'flex-start', gap: '22px', padding: '24px', border: '1px solid rgba(255,255,255,.12)', borderRadius: '10px', background: 'rgba(255,255,255,.035)' }}>
-              <img
-                src={member.image}
-                alt={member.name}
-                loading="lazy"
-                width="112"
-                height="140"
-                style={{ width: '112px', height: '140px', flex: '0 0 112px', objectFit: 'cover', objectPosition: 'center top', borderRadius: '8px', border: '1px solid rgba(255,255,255,.18)' }}
-              />
-              <div style={{ minWidth: 0 }}>
-                <h3 style={{ marginBottom: '8px' }}>{member.name}</h3>
-                <p style={{ color: '#65dbed', fontWeight: 700, lineHeight: 1.5, marginBottom: '12px' }}>{member.role}</p>
-                <p style={{ lineHeight: 1.7 }}>{member.focus}</p>
-                <span style={{ display: 'inline-block', marginTop: '14px', color: '#a6abb6', fontSize: '11px', letterSpacing: '.12em', textTransform: 'uppercase' }}>ICON GRAPHICS TEAM</span>
-              </div>
+            <article key={member.name} className="team-member-card" style={{ padding: '26px', border: '1px solid rgba(255,255,255,.12)', borderRadius: '10px', background: 'rgba(255,255,255,.035)' }}>
+              <div aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: '76px', height: '76px', marginBottom: '20px', borderRadius: '50%', border: '1px solid #65dbed', color: '#65dbed', fontSize: '23px', fontWeight: 700, letterSpacing: '.04em' }}>{member.initials}</div>
+              <h3 style={{ marginBottom: '8px' }}>{member.name}</h3>
+              <p style={{ color: '#65dbed', fontWeight: 700, lineHeight: 1.5, marginBottom: '12px' }}>{member.role}</p>
+              <p style={{ lineHeight: 1.7 }}>{member.focus}</p>
+              <span style={{ display: 'inline-block', marginTop: '14px', color: '#a6abb6', fontSize: '11px', letterSpacing: '.12em', textTransform: 'uppercase' }}>ICON GRAPHICS TEAM</span>
             </article>
           ))}
         </div>
