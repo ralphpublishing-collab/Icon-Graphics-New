@@ -1192,42 +1192,63 @@ function TeamSection() {
     {
       name: 'Olamilekan Jamiu',
       role: 'Digital Marketing & Brand Communications Specialist',
-      focus:
-        'Supports digital campaigns, brand communication and online visibility, helping connect the ICON GRAPHICS brand and its clients with the right audiences through thoughtful marketing strategy.',
-      initials: 'OJ',
+      profile:
+        'Olamilekan supports the way brands communicate, build awareness and connect with the people they want to reach. His work brings together digital marketing thinking and clear brand communication, with attention to the message, audience and purpose behind each campaign.',
+      responsibilities: [
+        'Support the planning and coordination of digital marketing activities.',
+        'Help shape clear, consistent brand messages for digital channels.',
+        'Contribute to content and campaign ideas that strengthen audience connection.',
+        'Consider visibility, engagement and communication goals when supporting campaigns.',
+      ],
     },
     {
       name: 'Emmanuel Adebayo',
       role: 'Creative Media & Production Specialist',
-      focus:
-        'Contributes to photography, video production, editing and multimedia content, helping turn ideas and brand stories into engaging visual experiences.',
-      initials: 'EA',
+      profile:
+        'Emmanuel contributes to the visual and multimedia work that helps ideas become clear, engaging experiences. His role supports the production process across photography, video and edited content, with a focus on communicating each project’s message through considered visual storytelling.',
+      responsibilities: [
+        'Contribute to photography and visual content production.',
+        'Support video production, editing and multimedia deliverables.',
+        'Help translate creative briefs into purposeful visual stories.',
+        'Maintain attention to presentation, consistency and detail throughout production.',
+      ],
     },
     {
       name: 'Naomi Oladele',
       role: 'Client Relations & Project Coordination Specialist',
-      focus:
-        'Supports client communication, enquiry coordination and project follow-up, helping keep collaborations organised and the delivery process clear.',
-      initials: 'NO',
+      profile:
+        'Naomi supports the communication and coordination that help projects move forward smoothly. She helps keep client conversations organised, project information clear and follow-up attentive, contributing to a professional experience from the first enquiry through the delivery process.',
+      responsibilities: [
+        'Support client communication and enquiry coordination.',
+        'Help organise project information, requirements and follow-up.',
+        'Assist with keeping communication clear during project delivery.',
+        'Contribute to a responsive, considerate and organised client experience.',
+      ],
     },
   ]
   return (
     <section className="section team-section" id="team" aria-labelledby="team-title">
       <div className="wrap">
-        <div style={{ maxWidth: '720px', marginBottom: '38px' }}>
+        <div style={{ maxWidth: '760px', marginBottom: '38px' }}>
           <Label>THE PEOPLE BEHIND THE WORK</Label>
-          <h2 id="team-title">A team built around <em>good ideas.</em></h2>
+          <h2 id="team-title">Good work is a <em>team effort.</em></h2>
           <p className="large-copy">
-            Meet the people supporting brand communication, creative production and client relationships at ICON GRAPHICS.
+            ICON GRAPHICS brings together complementary areas of creative production,
+            digital communication and client coordination. Each role contributes to
+            a thoughtful, connected experience for the people and organisations we serve.
           </p>
         </div>
         <div className="values-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))' }}>
           {members.map((member) => (
             <article key={member.name} className="team-member-card" style={{ padding: '26px', border: '1px solid rgba(255,255,255,.12)', borderRadius: '10px', background: 'rgba(255,255,255,.035)' }}>
-              <div aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: '76px', height: '76px', marginBottom: '20px', borderRadius: '50%', border: '1px solid #65dbed', color: '#65dbed', fontSize: '23px', fontWeight: 700, letterSpacing: '.04em' }}>{member.initials}</div>
+              <div aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: '76px', height: '76px', marginBottom: '20px', borderRadius: '50%', border: '1px solid #65dbed', color: '#65dbed', fontSize: '23px', fontWeight: 700, letterSpacing: '.04em' }}>{member.name.split(' ').map((part) => part[0]).join('')}</div>
               <h3 style={{ marginBottom: '8px' }}>{member.name}</h3>
               <p style={{ color: '#65dbed', fontWeight: 700, lineHeight: 1.5, marginBottom: '12px' }}>{member.role}</p>
-              <p style={{ lineHeight: 1.7 }}>{member.focus}</p>
+              <p style={{ lineHeight: 1.7 }}>{member.profile}</p>
+              <h4 style={{ marginTop: '20px', marginBottom: '10px' }}>Areas of contribution</h4>
+              <ul style={{ paddingLeft: '20px', lineHeight: 1.7 }}>
+                {member.responsibilities.map((item) => <li key={item}>{item}</li>)}
+              </ul>
               <span style={{ display: 'inline-block', marginTop: '14px', color: '#a6abb6', fontSize: '11px', letterSpacing: '.12em', textTransform: 'uppercase' }}>ICON GRAPHICS TEAM</span>
             </article>
           ))}
@@ -1241,60 +1262,264 @@ export function About() {
     <Layout>
       <PageHero
         label="THE BRAND"
-        title="Creative by nature. Intentional by design."
-        description="ICON GRAPHICS is a founder led creative, media and digital solutions business. We connect ideas with purposeful execution for brands, businesses and individuals."
+        title="Brands and ideas, brought to life with purpose."
+        description="ICON GRAPHICS is a founder-led creative, media and digital solutions business helping brands, businesses and individuals communicate clearly, present themselves with confidence and build meaningful connections."
       />
       <section className="section light">
         <div className="wrap about-grid">
           <div>
-            <Label>OUR PURPOSE</Label>
+            <Label>WHO WE ARE</Label>
             <h2>
-              Make the idea clear.
+              Creative thinking.
               <br />
-              <em>Make the outcome matter.</em>
+              <em>Purposeful execution.</em>
             </h2>
           </div>
           <div>
             <p className="large-copy">
-              Good creative work starts with understanding. Who are you speaking
-              to? What needs to change? What should your audience remember?
+              We bring creative, media and digital capabilities together to help
+              people express what makes their work valuable and make that message
+              easier for the right audience to understand.
             </p>
             <p>
-              Our purpose is to help you answer those questions through
-              identity, images, words, sound and digital experiences. Rooted in
-              Nigeria and open to international collaboration, ICON GRAPHICS
-              brings a personal, thoughtful approach to each conversation.
+              From brand identity and visual communication to photography, video,
+              websites, content and marketing support, our work is guided by the
+              needs of each brief. We take time to understand the people, purpose
+              and practical objectives behind a project before shaping a suitable
+              creative response.
+            </p>
+            <p>
+              Based in Nigeria and open to collaboration across borders, ICON
+              GRAPHICS works with businesses, organisations, professionals and
+              individuals seeking considered creative support. We value clear
+              conversations, agreed expectations and work that serves a real purpose.
             </p>
           </div>
         </div>
-        <div className="wrap values-grid">
-          {[
-            [
-              'Vision',
-              'To be a trusted creative partner for people and organisations who value purposeful expression and clear communication.',
-            ],
-            [
-              'Mission',
-              'To translate client needs into considered creative, media and digital solutions that communicate effectively.',
-            ],
-            [
-              'Values',
-              'Clarity, care, creative problem solving and attention to detail guide how we think, communicate and create.',
-            ],
-            [
-              'Approach',
-              'Listen first. Define the brief. Explore the right direction. Develop the details together, with quality at the centre.',
-            ],
-          ].map(([t, d]) => (
-            <article key={t}>
-              <h3>{t}</h3>
-              <p>{d}</p>
+      </section>
+      <section className="section">
+        <div className="wrap about-grid">
+          <div>
+            <Label>OUR STORY</Label>
+            <h2>
+              One connected place
+              <br />
+              <em>for creative solutions.</em>
+            </h2>
+          </div>
+          <div>
+            <p className="large-copy">
+              ICON GRAPHICS was established around a simple idea: good ideas need
+              thoughtful expression and dependable execution to make an impact.
+            </p>
+            <p>
+              We bring different creative disciplines into one connected service
+              experience. Rather than treating design, media and digital
+              communication as isolated tasks, we consider how each part can work
+              together to help a client present a clearer identity, tell a stronger
+              story and communicate more effectively.
+            </p>
+            <p>
+              Our approach remains personal and collaborative. We listen to the
+              brief, discuss the intended outcome, agree on the scope and apply the
+              right creative skills to the work. The result we aim for is not simply
+              something that looks good, but something that makes sense for the
+              client and the audience it is intended to reach.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="section light">
+        <div className="wrap">
+          <div className="section-heading">
+            <div>
+              <Label>WHAT GUIDES US</Label>
+              <h2>Our vision, mission <em>& values.</em></h2>
+            </div>
+            <p>
+              These principles shape how we approach our work, communicate with
+              clients and contribute to every project.
+            </p>
+          </div>
+          <div className="values-grid">
+            <article>
+              <h3>Our Vision</h3>
+              <p>
+                To become a trusted creative, media and digital solutions partner
+                recognised for helping brands and people communicate with clarity,
+                express their value and connect meaningfully with audiences in
+                Nigeria and around the world.
+              </p>
             </article>
-          ))}
+            <article>
+              <h3>Our Mission</h3>
+              <p>
+                To understand the goals behind every brief and turn them into
+                thoughtful, effective creative solutions through design, media,
+                digital experiences and purposeful communication—delivered with
+                care, collaboration and attention to detail.
+              </p>
+            </article>
+            <article>
+              <h3>Our Values</h3>
+              <p>
+                We value integrity in our dealings, creativity in our thinking,
+                excellence in our execution, respect in our relationships,
+                reliability in our commitments and openness to learning and
+                improvement.
+              </p>
+            </article>
+            <article>
+              <h3>Our Approach</h3>
+              <p>
+                We listen before we create, clarify the objective before choosing
+                a direction, communicate throughout the process and pay attention
+                to the details that make the final work useful and complete.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
       <AboutFounderSection photo="/img/rapheal-adebayo-about.jpeg" />
+      <section className="section">
+        <div className="wrap">
+          <div className="section-heading">
+            <div>
+              <Label>OUR CAPABILITIES</Label>
+              <h2>Connected services. <em>One creative partner.</em></h2>
+            </div>
+            <p>
+              We bring complementary skills together to support the way you look,
+              communicate, publish, promote and connect.
+            </p>
+          </div>
+          <div className="values-grid">
+            <article>
+              <h3>Branding & Graphic Design</h3>
+              <p>Brand identities and visual communication created to help businesses present a recognisable, consistent and considered image.</p>
+            </article>
+            <article>
+              <h3>Photography & Photo Editing</h3>
+              <p>Visual content and image refinement for products, people, campaigns and brand communication.</p>
+            </article>
+            <article>
+              <h3>Video Production & Editing</h3>
+              <p>Video content shaped to communicate a message, introduce an offering or tell a brand story with clarity.</p>
+            </article>
+            <article>
+              <h3>Web Design & Development</h3>
+              <p>Purposeful digital experiences that help organisations introduce their work, share information and make it easier for audiences to take the next step.</p>
+            </article>
+            <article>
+              <h3>Social Media & Content</h3>
+              <p>Content planning and creative support to help brands communicate consistently across their digital channels.</p>
+            </article>
+            <article>
+              <h3>Digital Marketing</h3>
+              <p>Marketing support focused on audience understanding, message clarity, visibility and campaign objectives.</p>
+            </article>
+            <article>
+              <h3>Copywriting & Documentation</h3>
+              <p>Clear, audience-aware writing and professional documents that organise information and communicate ideas effectively.</p>
+            </article>
+            <article>
+              <h3>Audio Production</h3>
+              <p>Audio and sound support for media projects and brand communication.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section className="section light">
+        <div className="wrap about-grid">
+          <div>
+            <Label>HOW WE WORK</Label>
+            <h2>
+              Clear from the first
+              <br />
+              <em>conversation.</em>
+            </h2>
+          </div>
+          <div>
+            <p className="large-copy">
+              A good working relationship is built on shared understanding.
+            </p>
+            <p>
+              We begin by learning what you are trying to achieve, who the work
+              needs to reach and what the project requires. We then discuss the
+              creative direction, deliverables, timing and relevant practical
+              details before work begins.
+            </p>
+            <p>
+              During the project, we aim to keep communication straightforward
+              and progress aligned with the agreed brief. Before handover, we
+              review the deliverables and address the agreed finishing details.
+              Every project has its own requirements, so the scope and process
+              are discussed with the client rather than assumed.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap">
+          <div className="section-heading">
+            <div>
+              <Label>WHY WORK WITH US</Label>
+              <h2>Thoughtful work. <em>Direct collaboration.</em></h2>
+            </div>
+          </div>
+          <div className="values-grid">
+            <article>
+              <h3>Connected creative capabilities</h3>
+              <p>Access complementary design, media and digital support through one coordinated creative partner.</p>
+            </article>
+            <article>
+              <h3>Founder-led direction</h3>
+              <p>Work with direct creative leadership and a clear point of contact throughout the engagement.</p>
+            </article>
+            <article>
+              <h3>Solutions shaped around the brief</h3>
+              <p>Recommendations and deliverables are considered in relation to your goals, audience and practical needs.</p>
+            </article>
+            <article>
+              <h3>Clear communication</h3>
+              <p>We value understandable scopes, agreed expectations and open project conversations.</p>
+            </article>
+          </div>
+        </div>
+      </section>
       <TeamSection />
+      <section className="section light">
+        <div className="wrap about-grid">
+          <div>
+            <Label>OUR COMMITMENT</Label>
+            <h2>
+              Care in the process.
+              <br />
+              <em>Purpose in the result.</em>
+            </h2>
+          </div>
+          <div>
+            <p className="large-copy">
+              We are committed to treating every project with attention, respect
+              and a clear understanding of what the client needs.
+            </p>
+            <p>
+              We will communicate honestly, work within the agreed scope, handle
+              project information responsibly and approach each deliverable with
+              care. We do not believe in one-size-fits-all creative work; we
+              believe in thoughtful solutions, realistic expectations and
+              professional collaboration.
+            </p>
+            <p>
+              Whether you are developing a new brand, producing media, improving
+              your digital presence or preparing important communication
+              materials, we want the experience of working with ICON GRAPHICS to
+              feel considered, clear and dependable.
+            </p>
+            <a className="button yellow" href="/request-a-quote">Discuss a Project</a>
+          </div>
+        </div>
+      </section>
       <Why />
     </Layout>
   )
