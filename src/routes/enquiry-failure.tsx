@@ -13,7 +13,7 @@ export const Route = createFileRoute('/enquiry-failure')({
       { name: 'robots', content: 'noindex, follow' },
     ],
     links: [
-      { rel: 'canonical', href: 'https://icongraphics.com.ng/enquiry-failure' },
+      { rel: 'canonical', href: 'https://icongraphics.com.ng/failure/' },
     ],
   }),
   component: EnquiryFailurePage,
@@ -153,7 +153,7 @@ function EnquiryFailurePage() {
                 flexWrap: 'wrap',
               }}
             >
-              <a className="button outline" href="/contact">
+              <a className="button outline" href="/contact/">
                 Return to Contact Form
               </a>
               <a className="text-link" href="/">

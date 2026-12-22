@@ -21,7 +21,7 @@ const labelStyle: React.CSSProperties = {
 }
 
 export function Onboarding() {
-  const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [state, setState] = useState<'idle' | 'sending' | 'success' | 'partial' | 'error'>('idle')
   const [fileError, setFileError] = useState('')
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -48,7 +48,6 @@ export function Onboarding() {
     body.set('form-name', 'project-enquiry')
     body.set('message', brief)
     body.set('contact-method', 'WhatsApp')
-    body.set('consent', 'agreed')
     body.delete('brief')
     setFileError('')
     setState('sending')
@@ -57,12 +56,17 @@ export function Onboarding() {
       const response = await fetch('https://forms-api.icongraphics.com.ng/', {
         method: 'POST',
         body,
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(30000),
       })
-      const result = await response.text()
-      if (!response.ok || result.includes('ICON_FORMS_REGISTRATION')) throw new Error('Submission failed')
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean
+        saved?: boolean
+      } | null
+      if ((!response.ok && result?.saved !== true) || (result?.ok !== true && result?.saved !== true)) {
+        throw new Error('Submission failed')
+      }
       track('enquiry_submitted', { form: 'project-onboarding' })
-      setState('success')
+      setState(result?.ok === true ? 'success' : 'partial')
       form.reset()
     } catch {
       setState('error')
@@ -78,13 +82,17 @@ export function Onboarding() {
       />
       <section className="section dark-contact-section">
         <div className="wrap" style={{ maxWidth: '850px' }}>
-          {state === 'success' ? (
+          {state === 'success' || state === 'partial' ? (
             <div className="form-success" role="status">
               <span style={{ fontSize: '26px', color: '#65dbed' }}>✓</span>
-              <h2>Project brief received.</h2>
-              <p>Thank you for sharing your project requirements. Our team will review the details and follow up with you within 24 hours.</p>
-              <a className="button yellow small" href="/success">View Confirmation Details</a>
-              <button className="button outline small" onClick={() => setState('idle')} style={{ marginLeft: '12px' }}>Send Another Brief</button>
+              <h2>{state === 'success' ? 'Project brief received.' : 'Your project brief has been saved.'}</h2>
+              <p>
+                {state === 'success'
+                  ? 'Thank you for sharing your project requirements. Our team will review the details and follow up with you within 24 hours.'
+                  : 'Your brief is safely saved, but one or more email notifications could not be delivered. Please contact us on WhatsApp if you need a prompt response.'}
+              </p>
+              <a className="button yellow small" href="/success/">View Confirmation Details</a>
+              <button type="button" className="button outline small" onClick={() => setState('idle')} style={{ marginLeft: '12px' }}>Send Another Brief</button>
             </div>
           ) : (
             <form
@@ -163,11 +171,17 @@ export function Onboarding() {
                 <label style={labelStyle} htmlFor="onboard-brief">Project brief *</label>
                 <textarea id="onboard-brief" name="brief" required rows={7} placeholder="Tell us about your goals, audience, required deliverables, preferred style and any important details..." style={{ ...fieldStyle, resize: 'vertical' }} />
               </div>
-              {fileError && <p role="alert" style={{ color: '#ff8a8a', gridColumn: '1 / -1' }}>{fileError}</p>}
-              {state === 'error' && <p role="alert" style={{ color: '#ff8a8a', gridColumn: '1 / -1' }}>We could not submit your project brief. Please try again or contact us on WhatsApp.</p>}
               <div style={{ gridColumn: '1 / -1' }}>
+                <label className="consent onboarding-consent">
+                  <input name="consent" value="agreed" type="checkbox" required />
+                  <span>
+                    I agree to the <a href="/privacy/">Privacy Policy</a> and consent to ICON GRAPHICS using these details to respond to my project enquiry.
+                  </span>
+                </label>
+                {fileError && <p role="alert" style={{ color: '#ff8a8a', marginBottom: '12px' }}>{fileError}</p>}
+                {state === 'error' && <p role="alert" style={{ color: '#ff8a8a', marginBottom: '12px' }}>We could not submit your project brief. Please try again or contact us on WhatsApp.</p>}
                 <button type="submit" disabled={state === 'sending'} className="button yellow" style={{ width: '100%', justifyContent: 'center', opacity: state === 'sending' ? .65 : 1 }}>{state === 'sending' ? 'Submitting…' : 'Submit project brief'}</button>
-                <p style={{ color: '#a6abb6', fontSize: '12px', lineHeight: 1.7, marginTop: '14px' }}>Submitting this form allows ICON GRAPHICS to use your details to respond to this project enquiry. Please do not upload passwords, payment card details or other sensitive information.</p>
+                <p style={{ color: '#a6abb6', fontSize: '12px', lineHeight: 1.7, marginTop: '14px' }}>Please do not upload passwords, payment card details or other sensitive personal documents.</p>
               </div>
             </form>
           )}

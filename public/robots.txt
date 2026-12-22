@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /__forms.html
 Sitemap: https://icongraphics.com.ng/sitemap.xml

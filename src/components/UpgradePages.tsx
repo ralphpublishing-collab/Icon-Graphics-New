@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Layout, PageHero, WA, remoteImage } from './MarketingPage'
-import { packages, pricingDisclaimer } from '../data/site'
+import { packages, pricingDisclaimer, founderPortraits } from '../data/site'
 import {
   insights,
   insightTopics,
@@ -127,19 +127,22 @@ export function Pricing() {
                   ))}
                 </div>
 
-                <a
-                  href={'/services#' + p.serviceId}
-                  className="text-link"
-                  style={{ color: '#ffffff', borderBottomColor: '#ffffff', marginBottom: '18px' }}
-                >
-                  Explore full scope & deliverables
-                </a>
-                <WA
-                  className="button primary"
-                  message={`Hello ICON GRAPHICS, I would like to discuss pricing and options for ${p.title}.`}
-                >
-                  Discuss this package
-                </WA>
+                <div style={{ marginTop: 'auto', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '14px' }}>
+                  <a
+                    href={'/services/#' + p.serviceId}
+                    className="text-link"
+                    style={{ marginTop: 0 }}
+                  >
+                    Explore full scope & deliverables
+                  </a>
+                  <WA
+                    className="button primary"
+                    message={`Hello ICON GRAPHICS, I would like to discuss pricing and options for ${p.title}.`}
+                    style={{ width: '100%' }}
+                  >
+                    Discuss this package
+                  </WA>
+                </div>
               </article>
             ))}
           </div>
@@ -215,6 +218,7 @@ export function Insights() {
           <div className="filter-bar" aria-label="Article categories">
             {['All', ...insightTopics].map((topic) => (
               <button
+                type="button"
                 key={topic}
                 className={category === topic ? 'active' : ''}
                 aria-pressed={category === topic}
@@ -238,7 +242,7 @@ export function Insights() {
           <div className="insight-grid">
             {visible.map((a) => (
               <article className="insight-card dark-insight-card" key={a.slug}>
-                <a href={'/insights/' + a.slug} aria-label={a.title}>
+                <a href={'/insights/' + a.slug + '/'} aria-label={a.title}>
                   <InsightThumbnail thumbnail={a.thumbnail} title={a.category} />
                 </a>
                 <div className="insight-meta">
@@ -247,10 +251,10 @@ export function Insights() {
                   <span>{a.readingMinutes} min read</span>
                 </div>
                 <h2>
-                  <a href={'/insights/' + a.slug}>{a.title}</a>
+                  <a href={'/insights/' + a.slug + '/'}>{a.title}</a>
                 </h2>
                 <p>{a.summary}</p>
-                <a className="text-link" href={'/insights/' + a.slug}>
+                <a className="text-link" href={'/insights/' + a.slug + '/'}>
                   Read the guide
                 </a>
               </article>
@@ -264,7 +268,7 @@ export function Insights() {
                 published. Explore our services or ask Rapheal about your
                 project in the meantime.
               </p>
-              <a href="/services" className="button yellow">
+              <a href="/services/" className="button yellow">
                 Explore services
               </a>
             </div>
@@ -286,9 +290,10 @@ export function InsightDetail({ article }: { article: Insight }) {
       <article className="legal wrap editorial-article">
         <div className="insight-author-card">
           <img
-            src="/img/rapheal-avatar.png"
+            src={founderPortraits.editorial}
             alt="Rapheal Adebayo"
             className="insight-author-avatar"
+            style={{ objectPosition: 'center 18%' }}
           />
           <div>
             <strong>Rapheal Adebayo</strong>
@@ -332,7 +337,7 @@ export function InsightDetail({ article }: { article: Insight }) {
 
         <div style={{ marginTop: '50px', display: 'flex', gap: '18px', flexWrap: 'wrap', alignItems: 'center' }}>
           <WA className="button yellow">Discuss your project</WA>
-          <a className="text-link" href="/insights">
+          <a className="text-link" href="/insights/">
             ← All insights
           </a>
         </div>
@@ -413,7 +418,7 @@ export function BusinessPolicy({ delivery = false }: { delivery?: boolean }) {
           </p>
         </div>
         <div style={{ marginTop: '30px' }}>
-          <a className="text-link" href="/contact">
+          <a className="text-link" href="/contact/">
             Contact Rapheal Adebayo
           </a>
         </div>

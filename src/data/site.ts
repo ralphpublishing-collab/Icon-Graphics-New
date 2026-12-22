@@ -21,6 +21,47 @@ export const socials = [
   ['YouTube', 'https://youtube.com/@icongraphicshub'],
 ]
 
+export const founderPortraits = {
+  editorial: '/assets/aistudio/IMG_1376_7d1312bd.jpeg',
+  formal: '/assets/aistudio/IMG_1375_948e2d2b.jpeg',
+}
+
+export interface TeamMember {
+  name: string
+  role: string
+  photo: string
+  alt: string
+  isFounder?: boolean
+}
+
+export const teamMembers: TeamMember[] = [
+  {
+    name: 'Rapheal Adebayo',
+    role: 'Founder & Creative Director',
+    photo: '/assets/aistudio/IMG_1375_948e2d2b.jpeg',
+    alt: 'Studio portrait of Rapheal Adebayo, Founder & Creative Director of ICON GRAPHICS, in a navy suit and tie',
+    isFounder: true,
+  },
+  {
+    name: 'Olamilekan Jamiu',
+    role: 'Digital Marketing & Brand Communications Specialist',
+    photo: '/assets/aistudio/IMG_1373_2c18f142.jpeg',
+    alt: 'Studio portrait of Olamilekan Jamiu, Digital Marketing & Brand Communications Specialist at ICON GRAPHICS',
+  },
+  {
+    name: 'Emmanuel Adebayo',
+    role: 'Creative Media & Production Specialist',
+    photo: '/assets/aistudio/IMG_1372_bbaa36c8.jpeg',
+    alt: 'Studio portrait of Emmanuel Adebayo, Creative Media & Production Specialist at ICON GRAPHICS',
+  },
+  {
+    name: 'Naomi Oladele',
+    role: 'Client Relations & Project Coordination Specialist',
+    photo: '/assets/aistudio/IMG_1374_e5d5da50.jpeg',
+    alt: 'Studio portrait of Naomi Oladele, Client Relations & Project Coordination Specialist at ICON GRAPHICS',
+  },
+]
+
 export interface ServiceTier {
   name: 'Basic' | 'Standard' | 'Premium'
   priceNgn: string

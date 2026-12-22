@@ -13,7 +13,7 @@ export const Route = createFileRoute('/success')({
       { name: 'robots', content: 'noindex, follow' },
     ],
     links: [
-      { rel: 'canonical', href: 'https://icongraphics.com.ng/success' },
+      { rel: 'canonical', href: 'https://icongraphics.com.ng/success/' },
     ],
   }),
   component: SuccessPage,

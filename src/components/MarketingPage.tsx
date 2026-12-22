@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { track } from '../lib/analytics'
 import {
   services,
@@ -10,8 +10,9 @@ import {
   processDescriptions,
   faqCategories,
   testimonials,
-  pricingDisclaimer,
   LOCATION,
+  founderPortraits,
+  teamMembers,
   type Project,
 } from '../data/site'
 import { EnquiryForm } from './EnquiryForm'
@@ -56,12 +57,12 @@ function Showreel() {
       ) : (
         <>
           <img
-            className="showreel-bg"
+            className="showreel-bg showreel-bg--emblem"
             src={SHOWREEL_BG}
             sizes="(max-width: 768px) 100vw, 45vw"
             alt=""
-            width={1200}
-            height={800}
+            width={779}
+            height={770}
             fetchPriority="high"
           />
           <div className="showreel-overlay" aria-hidden="true" />
@@ -171,36 +172,30 @@ export function NewsletterSignup() {
       ) : (
         <>
           {newsletterError && <p role="alert" style={{ color: '#ff8a8a', fontSize: '13px', marginBottom: '10px' }}>{newsletterError}</p>}
-          <form onSubmit={handleNewsletter} style={{ display: 'flex', gap: '8px', maxWidth: '440px', flexWrap: 'wrap' }}>
-          <label className="newsletter-consent">
-            <input type="checkbox" name="consent" value="agreed" required />
-            <span>I agree to receive ICON GRAPHICS newsletter updates. I can unsubscribe at any time.</span>
-          </label>
-          <input
-            type="email"
-            name="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email address"
-            style={{
-              flex: '1 1 200px',
-              padding: '12px 14px',
-              background: '#1d1e22',
-              border: '1px solid #33353b',
-              borderRadius: '4px',
-              color: '#f6f6f7',
-              fontSize: '13px',
-            }}
-          />
-          <button
-            type="submit"
-            disabled={loading}
-            className="button yellow small"
-            style={{ padding: '12px 22px', fontWeight: 700 }}
-          >
-            {loading ? 'Subscribing…' : 'Subscribe'}
-          </button>
+          <form onSubmit={handleNewsletter} className="newsletter-form">
+            <div className="newsletter-row">
+              <input
+                type="email"
+                name="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email address"
+                aria-label="Email address"
+                className="newsletter-input"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="button yellow small newsletter-submit"
+              >
+                {loading ? 'Subscribing…' : 'Subscribe'}
+              </button>
+            </div>
+            <label className="newsletter-consent">
+              <input type="checkbox" name="consent" value="agreed" required />
+              <span>I agree to receive ICON GRAPHICS newsletter updates. I can unsubscribe at any time.</span>
+            </label>
           </form>
         </>
       )}
@@ -215,6 +210,7 @@ export function GradientSpark({
   size?: number
   className?: string
 }) {
+  const gradId = useId().replace(/:/g, '')
   return (
     <svg
       width={size}
@@ -226,7 +222,7 @@ export function GradientSpark({
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="brandSparkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#f72585" />
           <stop offset="50%" stopColor="#9b5de5" />
           <stop offset="100%" stopColor="#00b4d8" />
@@ -234,7 +230,7 @@ export function GradientSpark({
       </defs>
       <path
         d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z"
-        fill="url(#brandSparkGrad)"
+        fill={`url(#${gradId})`}
       />
     </svg>
   )
@@ -318,8 +314,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="nav-actions">
-            <a className="button yellow small" href="/request-a-quote/">Request a Quote</a>
-            <WA className="button outline small" ariaLabel="WhatsApp ICON GRAPHICS">WhatsApp</WA>
+            <a className="button yellow small nav-quote-btn" href="/request-a-quote/">Request a Quote</a>
+            <WA className="button outline small nav-wa-btn" ariaLabel="WhatsApp ICON GRAPHICS">WhatsApp</WA>
           </div>
         </div>
       </header>
@@ -334,12 +330,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
               Let’s make it <em>iconic.</em>
             </h2>
             <a className="button yellow cta-project-link" href="/request-a-quote/">
-              <span>Request a Quote</span>
+              Request a Quote
             </a>
           </div>
           <div className="cta-bottom">
             <p>Bring the idea. We’ll bring the creative thinking.</p>
-            <WA className="text-link">WhatsApp</WA>
+            <WA className="button outline small cta-wa-link">Chat on WhatsApp</WA>
           </div>
         </div>
       </section>
@@ -376,7 +372,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="footer-services">
             <h3>Our capabilities</h3>
             {services.map((s) => (
-              <a key={s.id} href={'/services#' + s.id}>
+              <a key={s.id} href={'/services/#' + s.id}>
                 {s.title}
               </a>
             ))}
@@ -464,7 +460,7 @@ export function SocialLinks() {
   )
 }
 
-export function Catalogue({ className = 'catalogue button outline' }: { className?: string }) {
+export function Catalogue({ className = 'catalogue button outline small' }: { className?: string }) {
   return (
     <a
       className={className}
@@ -756,7 +752,7 @@ function ServicesOverview() {
         </div>
         <div className="service-list">
           {services.map((s, i) => (
-            <a href={'/services#' + s.id} key={s.id}>
+            <a href={'/services/#' + s.id} key={s.id}>
               <span className="service-number">
                 {String(i + 1).padStart(2, '0')}
               </span>
@@ -815,8 +811,70 @@ function IconDifference() {
   )
 }
 
+export function TeamSection({
+  id = 'team',
+  label = 'THE PEOPLE BEHIND THE WORK',
+  title = 'Leadership &',
+  emphasis = 'creative team.',
+  description = 'Founder-led direction backed by dedicated creative collaborators focused on clear communication and refined execution.',
+  light = false,
+}: {
+  id?: string
+  label?: string
+  title?: string
+  emphasis?: string
+  description?: string
+  light?: boolean
+}) {
+  return (
+    <section
+      className={'section team-section' + (light ? ' light' : '')}
+      id={id}
+      aria-labelledby={id + '-heading'}
+    >
+      <div className="wrap">
+        <div className="team-section-header">
+          <div>
+            <Label>{label}</Label>
+            <h2 id={id + '-heading'}>
+              {title} <em>{emphasis}</em>
+            </h2>
+          </div>
+          <p>{description}</p>
+        </div>
+        <div className="team-grid">
+          {teamMembers.map((member) => (
+            <article
+              key={member.name}
+              className={'team-card' + (member.isFounder ? ' team-card--founder' : '')}
+            >
+              <div className="team-card-photo">
+                <img
+                  src={member.photo}
+                  alt={member.alt}
+                  width={1024}
+                  height={1024}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {member.isFounder ? (
+                  <span className="team-card-badge">Founder</span>
+                ) : null}
+              </div>
+              <div className="team-card-body">
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function AboutFounderSection({
-  photo = '/optimized/img/rapheal-adebayo-supplied.webp',
+  photo = founderPortraits.editorial,
 }: {
   photo?: string
 }) {
@@ -829,6 +887,7 @@ export function AboutFounderSection({
               src={photo}
               alt="Rapheal Adebayo, Founder & Creative Director of ICON GRAPHICS"
               loading="lazy"
+              style={{ objectPosition: 'center 18%' }}
             />
             <div className="founder-badge-overlay">
               <span className="founder-name-tag">Rapheal Adebayo</span>
@@ -979,6 +1038,28 @@ function Testimonials() {
             </div>
           </article>
         ))}
+        <article className="testimonial-card testimonial-card--cta">
+          <span className="eyebrow">YOUR PROJECT NEXT</span>
+          <h3>Ready to build something worth talking about?</h3>
+          <p className="testimonial-text">
+            Join businesses across Nigeria, the United Kingdom and the United
+            States partnering with ICON GRAPHICS for design, media and digital
+            work.
+          </p>
+          <div className="testimonial-cta-actions">
+            <a className="button yellow small" href="/request-a-quote/">
+              Request a Quote
+            </a>
+            <a
+              className="button outline small"
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Leave a Google review
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   )
@@ -995,7 +1076,7 @@ export function FAQ() {
             <br />
             <em>We answer.</em>
           </h2>
-          <p style={{ marginTop: '16px', color: '#555b66', fontSize: '15px' }}>
+          <p style={{ marginTop: '16px', color: '#c4c7d0', fontSize: '15px' }}>
             Everything you need to know about starting a project, transparent
             pricing, revision workflows, and delivery arrangements.
           </p>
@@ -1008,10 +1089,10 @@ export function FAQ() {
             <div key={category.title}>
               <h3
                 style={{
-                  fontSize: '13px',
+                  fontSize: '12px',
                   fontWeight: '700',
-                  letterSpacing: '0.1em',
-                  color: '#116780',
+                  letterSpacing: '0.12em',
+                  color: '#65dbed',
                   textTransform: 'uppercase',
                   marginBottom: '14px',
                 }}
@@ -1033,12 +1114,12 @@ export function FAQ() {
           <h3 id="faq-contact-title">Still have questions?</h3>
           <div className="faq-contact-person">
             <img
-              src="/optimized/img/rapheal-adebayo-supplied.webp"
+              src={founderPortraits.editorial}
               alt="Rapheal Adebayo, Founder & Creative Director"
               width={64}
               height={64}
               loading="lazy"
-              style={{ objectFit: 'cover', borderRadius: '50%' }}
+              style={{ objectFit: 'cover', objectPosition: 'center 18%', borderRadius: '50%' }}
             />
             <p>
               Talk directly with Rapheal Adebayo, Founder &amp; Creative
@@ -1070,6 +1151,14 @@ export function Home() {
           <p>
             Based in Ilorin, Kwara State, Nigeria, ICON GRAPHICS is a founder-led creative, media and digital solutions agency serving ambitious businesses across Nigeria and worldwide.
           </p>
+          <div className="hero-buttons">
+            <a className="button yellow" href="/request-a-quote/">
+              Request a Quote
+            </a>
+            <a className="button outline" href="/portfolio/">
+              View Our Work
+            </a>
+          </div>
         </div>
         <div className="hero-showreel-wrap">
           <Showreel />
@@ -1112,6 +1201,24 @@ export function Home() {
           {projects.slice(0, 5).map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}
+          <article className="project-card project-card--cta">
+            <div className="project-cta-inner">
+              <Label>START YOUR PROJECT</Label>
+              <h3>Have a brand or campaign in mind?</h3>
+              <p>
+                Tell us what you are building and receive a tailored scope and
+                quotation directly from our studio.
+              </p>
+              <div className="project-cta-actions">
+                <a className="button yellow small" href="/request-a-quote/">
+                  Request a Quote
+                </a>
+                <a className="button outline small" href="/portfolio/">
+                  View all work
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -1153,23 +1260,44 @@ export function Home() {
         </div>
       </section>
       <section className="section founder-home-summary">
-        <div className="wrap founder-home-summary-inner">
-          <div>
+        <div className="wrap founder-home-summary-inner founder-home-summary-inner--portrait">
+          <div className="founder-home-portrait">
+            <img
+              src={founderPortraits.editorial}
+              alt="Rapheal Adebayo, Founder and Creative Director of ICON GRAPHICS"
+              width={1024}
+              height={1024}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="founder-home-copy">
             <Label>FOUNDER-LED DIRECTION</Label>
             <h2>Work directly with <em>Rapheal Adebayo.</em></h2>
-            <p>Rapheal leads creative direction and remains your direct point of contact from the first discussion through delivery.</p>
+            <p>Rapheal leads creative direction and remains your direct point of contact from the first discussion through delivery, supported by our dedicated creative team.</p>
+            <div className="founder-home-actions">
+              <a className="button yellow" href="/founder/">Meet the Founder &amp; Team</a>
+              <WA
+                className="button outline"
+                message="Hello Rapheal, I would like to discuss a project with ICON GRAPHICS."
+              >
+                Talk on WhatsApp
+              </WA>
+            </div>
           </div>
-          <a className="button outline" href="/founder/">Meet the Founder</a>
         </div>
       </section>
+      <TeamSection id="creative-team" />
       <ServicesOverview />
       <IconDifference />
       <Testimonials />
       <section className="section light process-home-summary">
-        <div className="wrap">
-          <Label>HOW WE WORK</Label>
-          <h2>A clear process. <em>Thoughtful delivery.</em></h2>
-          <p>We clarify your brief, agree the scope and timeline, create, review and deliver against the approved project plan.</p>
+        <div className="wrap process-home-inner">
+          <div>
+            <Label>HOW WE WORK</Label>
+            <h2>A clear process. <em>Thoughtful delivery.</em></h2>
+            <p>We clarify your brief, agree the scope and timeline, create, review and deliver against the approved project plan.</p>
+          </div>
           <a className="button dark" href="/how-we-work/">Explore our 8-step process</a>
         </div>
       </section>
@@ -1311,13 +1439,29 @@ export function About() {
         </div>
       </section>
       <section className="section founder-about-summary">
-        <div className="wrap">
-          <Label>FOUNDER & CREATIVE DIRECTOR</Label>
-          <h2>Rapheal Adebayo</h2>
-          <p>Rapheal leads ICON GRAPHICS’ creative direction and client relationships. Read his full background and approach on the founder page.</p>
-          <a className="text-link" href="/founder/">Read the founder’s story</a>
+        <div className="wrap founder-home-summary-inner founder-home-summary-inner--portrait">
+          <div className="founder-home-portrait">
+            <img
+              src={founderPortraits.editorial}
+              alt="Rapheal Adebayo, Founder and Creative Director of ICON GRAPHICS"
+              width={1024}
+              height={1024}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="founder-home-copy">
+            <Label>FOUNDER &amp; CREATIVE DIRECTOR</Label>
+            <h2>Rapheal <em>Adebayo</em></h2>
+            <p>Rapheal leads ICON GRAPHICS’ creative direction and client relationships. Read his full background and approach on the founder page.</p>
+            <div className="founder-home-actions">
+              <a className="button yellow" href="/founder/">Read the founder’s story</a>
+              <a className="button outline" href="#team">Meet the team</a>
+            </div>
+          </div>
         </div>
       </section>
+      <TeamSection id="team" />
       <Why />
     </Layout>
   )
@@ -1335,8 +1479,10 @@ export function Founder() {
         <div className="wrap founder-split">
           <div className="portrait-wrap">
             <img
-              src="/optimized/img/rapheal-adebayo-about.webp"
+              src={founderPortraits.editorial}
               alt="Rapheal Adebayo, Founder and Creative Director of ICON GRAPHICS"
+              width={1024}
+              height={1024}
               fetchPriority="high"
               decoding="async"
             />
@@ -1376,15 +1522,27 @@ export function Founder() {
               ICON GRAPHICS, you collaborate directly with the founder responsible
               for your creative deliverables.
             </p>
-            <WA
-              className="button yellow"
-              message="Hello Rapheal, I would like to discuss a project with ICON GRAPHICS."
-            >
-              Talk to Rapheal on WhatsApp
-            </WA>
+            <div className="founder-home-actions">
+              <WA
+                className="button yellow"
+                message="Hello Rapheal, I would like to discuss a project with ICON GRAPHICS."
+              >
+                Talk to Rapheal on WhatsApp
+              </WA>
+              <a className="button dark" href="/request-a-quote/">
+                Request a Quote
+              </a>
+            </div>
           </div>
         </div>
       </section>
+      <TeamSection
+        id="team"
+        label="STUDIO TEAM"
+        title="The people bringing"
+        emphasis="every brief to life."
+        description="Official studio portraits of Rapheal Adebayo and core creative team members supporting ICON GRAPHICS projects."
+      />
     </Layout>
   )
 }
@@ -1668,7 +1826,6 @@ function VideoPreview({ label }: { label: string }) {
         </span>
         <span className="svc-time">01:30</span>
       </div>
-      <span className="concept-pill">ILLUSTRATIVE MOCKUP</span>
     </div>
   )
 }
@@ -1878,6 +2035,7 @@ export function Portfolio({
           </h2>
           <div className="filter-bar" aria-label="Filter portfolio">
             <button
+              type="button"
               aria-pressed={filter === 'all'}
               onClick={() => setFilter('all')}
             >
@@ -1885,6 +2043,7 @@ export function Portfolio({
             </button>
             {activeServices.map((s) => (
               <button
+                type="button"
                 key={s.id}
                 aria-pressed={filter === s.id}
                 onClick={() => setFilter(s.id)}
@@ -1894,10 +2053,13 @@ export function Portfolio({
             ))}
           </div>
           <p className="results-count" aria-live="polite">
-            {filter === 'all'
-              ? displayableProjects.length
-              : displayableProjects.filter((p) => p.category === filter).length}{' '}
-            client case studies · Real client projects
+            {(() => {
+              const count =
+                filter === 'all'
+                  ? displayableProjects.length
+                  : displayableProjects.filter((p) => p.category === filter).length
+              return `${count} ${count === 1 ? 'client case study' : 'client case studies'} · Real client ${count === 1 ? 'project' : 'projects'}`
+            })()}
           </p>
           <div className="portfolio-grid">
             {displayableProjects
@@ -2117,35 +2279,28 @@ export function ProjectDetail({ project }: { project: Project }) {
                   </p>
                 </section>
               ))}
-              <section>
-                <h3>Deliverables</h3>
-                {project.deliverables?.length ? (
-                  <ul>
-                    {project.deliverables.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>
-                    Deliverable details will accompany the completed case
-                    study.
-                  </p>
-                )}
-              </section>
             </div>
             <p>
               Interested in a similar creative direction? Tell us about your
               brand and the result you have in mind.
             </p>
-            <WA
-              className="button yellow"
-              message={`Hello ICON GRAPHICS, I saw your case study for ${project.title} and would like to enquire about a similar project.`}
-            >
-              Enquire on WhatsApp
-            </WA>
-            <a href="/portfolio/" className="text-link">
-              ← Back to portfolio
-            </a>
+            <div className="case-study-actions">
+              <WA
+                className="button yellow"
+                message={`Hello ICON GRAPHICS, I saw your case study for ${project.title} and would like to enquire about a similar project.`}
+              >
+                Enquire on WhatsApp
+              </WA>
+              <a
+                href={'/request-a-quote/?starter=' + encodeURIComponent(`Interested in a project similar to ${project.title} (${s.title}).`)}
+                className="button outline"
+              >
+                Request a similar project
+              </a>
+              <a href="/portfolio/" className="text-link">
+                ← Back to portfolio
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -2197,9 +2352,9 @@ export function Contact({ quote = false }: { quote?: boolean }) {
               
               <div className="founder-contact-card" style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '28px', padding: '14px 18px', background: 'rgba(255, 255, 255, 0.05)', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
                 <img
-                  src="/optimized/img/rapheal-avatar.webp"
+                  src={founderPortraits.editorial}
                   alt="Rapheal Adebayo"
-                  style={{ width: '52px', height: '52px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #f72585', flexShrink: 0 }}
+                  style={{ width: '52px', height: '52px', borderRadius: '50%', objectFit: 'cover', objectPosition: 'center 18%', border: '2px solid #f72585', flexShrink: 0 }}
                 />
                 <div>
                   <small style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#ff5c8a', fontSize: '9px', fontWeight: 700 }}>
@@ -2218,7 +2373,7 @@ export function Contact({ quote = false }: { quote?: boolean }) {
               Prefer WhatsApp?
             </WA>
             <SocialLinks />
-            <Catalogue className="button yellow contact-catalogue" />
+            <Catalogue className="button outline contact-catalogue" />
             <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="text-link" style={{ display: 'block', width: 'fit-content', marginTop: '20px' }}>Review us on Google</a>
           </aside>
           <div className="form-panel">

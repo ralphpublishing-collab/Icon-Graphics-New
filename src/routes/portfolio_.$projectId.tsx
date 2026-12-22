@@ -26,6 +26,30 @@ export const Route = createFileRoute('/portfolio_/$projectId')({
             'ICON GRAPHICS portfolio')
           : 'Project not found',
       },
+      ...(p
+        ? [
+            {
+              property: 'og:url',
+              content: 'https://icongraphics.com.ng/portfolio/' + p.id + '/',
+            },
+            ...(p.image
+              ? [
+                  {
+                    property: 'og:image',
+                    content: 'https://icongraphics.com.ng' + p.image,
+                  },
+                  {
+                    property: 'og:image:alt',
+                    content: p.gallery?.[0]?.alt || p.title,
+                  },
+                  {
+                    name: 'twitter:image',
+                    content: 'https://icongraphics.com.ng' + p.image,
+                  },
+                ]
+              : []),
+          ]
+        : []),
     ],
     links: p
       ? [

@@ -65,10 +65,10 @@ export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }
           : 'Your enquiry is safely saved, but one or more email notifications could not be delivered. Please contact us on WhatsApp if you need a prompt response.'}
       </p>
       <div style={{ display: 'flex', gap: '14px', marginTop: '18px', flexWrap: 'wrap' }}>
-        <a className="button yellow small" href="/success">
+        <a className="button yellow small" href="/success/">
           View Confirmation Details
         </a>
-        <button className="button outline small" onClick={() => setState('idle')}>
+        <button type="button" className="button outline small" onClick={() => setState('idle')}>
           Send Another Enquiry
         </button>
       </div>
@@ -242,7 +242,7 @@ export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }
         <label className="consent">
           <input name="consent" value="agreed" type="checkbox" required />
           <span>
-            I agree to the <a href="/privacy">Privacy Policy</a> and consent to
+            I agree to the <a href="/privacy/">Privacy Policy</a> and consent to
             being contacted about my enquiry.
           </span>
         </label>
@@ -256,7 +256,7 @@ export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }
             <p style={{ margin: '0 0 8px' }}>
               Your enquiry could not be sent automatically. Please try again or message our founder directly on WhatsApp.
             </p>
-            <a href="/failure" className="text-link" style={{ fontSize: '13px', color: '#116780', textDecoration: 'underline' }}>
+            <a href="/failure/" className="text-link form-error-link">
               View alternative direct contact channels
             </a>
           </div>
