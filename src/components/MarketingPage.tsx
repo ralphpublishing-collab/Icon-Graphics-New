@@ -1867,7 +1867,7 @@ export function Portfolio({
       <PageHero
         label="THE PORTFOLIO"
         title="Client Case Studies"
-        description="Explore authentic client work and design systems delivered by ICON GRAPHICS for brands in Nigeria, the United Kingdom, and the United States."
+        description="Explore five confirmed client case studies and their deliverables for brands in Nigeria, the United Kingdom and the United States."
       />
       <section className="section portfolio-section">
         <div className="wrap">
