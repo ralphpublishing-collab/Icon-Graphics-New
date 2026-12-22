@@ -8,7 +8,7 @@ export const Route = createFileRoute('/')({
       {
         name: 'description',
         content:
-          'Based in Ilorin, Kwara State, ICON GRAPHICS provides branding, graphic design, websites and media services for businesses across Nigeria and worldwide. Request a project quote.',
+          'Ilorin-based creative, media and digital solutions agency for businesses across Nigeria and worldwide. Request a project quote.',
       },
       {
         property: 'og:title',
@@ -17,7 +17,7 @@ export const Route = createFileRoute('/')({
       {
         property: 'og:description',
         content:
-          'Based in Ilorin, Kwara State, ICON GRAPHICS provides branding, graphic design, websites and media services for businesses across Nigeria and worldwide. Request a project quote.',
+          'Ilorin-based creative, media and digital solutions agency for businesses across Nigeria and worldwide. Request a project quote.',
       },
       { property: 'og:url', content: 'https://icongraphics.com.ng/' },
     ],
