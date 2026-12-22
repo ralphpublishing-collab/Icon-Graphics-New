@@ -1698,7 +1698,7 @@ export function ServicePreview({
             <PreviewVisual id={id} />
           </div>
         )}
-        <span className="concept-pill">ILLUSTRATIVE MOCKUP · NOT CLIENT WORK</span>
+        <span className="concept-pill">ILLUSTRATIVE MOCKUP · NOT A SHIPPED CLIENT DELIVERABLE</span>
       </a>
       <div className="project-info">
         <div>
