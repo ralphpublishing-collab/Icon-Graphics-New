@@ -7,7 +7,7 @@ export const Route = createFileRoute('/project-delivery')({
       {
         name: 'description',
         content:
-          'Understand project delivery, approvals, file formats and usage-rights discussions at ICON GRAPHICS.',
+          'Review ICON GRAPHICS project milestones, 50/50 one-off payment, monthly advance payments, revisions, file handover and ownership terms.',
       },
       {
         property: 'og:title',
