@@ -86,7 +86,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                   publisher: { '@id': 'https://icongraphics.com.ng/#organization' },
                 },
                 {
-                  '@type': 'ProfessionalService',
+                  '@type': ['Organization', 'ProfessionalService'],
                   '@id': 'https://icongraphics.com.ng/#organization',
                   name: 'ICON GRAPHICS',
                   url: 'https://icongraphics.com.ng',
