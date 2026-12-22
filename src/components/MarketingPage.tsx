@@ -568,6 +568,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 Founder-led by Rapheal Adebayo · Serving Nigeria &amp; global
                 clients.
               </p>
+              <p className="footer-founder-note">
+                ICON GRAPHICS is an independent creative, media and digital
+                solutions studio based in Ilorin, Nigeria. We do not provide
+                investment products or subscription software services.
+              </p>
               <div className="footer-connect-actions">
                 <Catalogue className="btn btn-surface btn-sm" />
                 <a
