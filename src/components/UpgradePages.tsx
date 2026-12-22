@@ -352,7 +352,7 @@ export function BusinessPolicy({ delivery = false }: { delivery?: boolean }) {
     ? [
         [
           'Agreeing Project Delivery & Milestones',
-          'Each project starts with a written scope outlining deliverables, required formats, delivery channels, approval stages and estimated schedule. Work commences upon receipt of the agreed 50% non-refundable deposit. Turnaround is estimated from the date all necessary brief materials are provided.',
+          'Each project starts with a written scope outlining deliverables, required formats, delivery channels, approval stages and estimated schedule. Work commences after receipt of the agreed 50% deposit. Turnaround is estimated from the date all necessary brief materials are provided.',
         ],
         [
           'Client Materials, Feedback & Revisions',
