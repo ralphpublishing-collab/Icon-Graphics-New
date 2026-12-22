@@ -5739,3 +5739,78 @@ video {
     scroll-snap-align: start;
   }
 }
+
+
+/* Team profiles: balanced desktop cards with clean tablet and mobile stacking. */
+.team-section-intro {
+  max-width: 760px;
+  margin-bottom: 38px;
+}
+.team-members-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.team-member-card {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  overflow-wrap: anywhere;
+}
+.team-member-mark {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 20px;
+  border: 1px solid #65dbed;
+  border-radius: 50%;
+  color: #65dbed;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.team-member-card h3 {
+  margin-bottom: 8px;
+}
+.team-member-role {
+  margin-bottom: 14px;
+  color: #65dbed;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.team-member-profile,
+.team-member-card ul {
+  line-height: 1.7;
+}
+.team-member-card h4 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+.team-member-card ul {
+  margin: 0;
+  padding-left: 19px;
+}
+.team-member-card li + li {
+  margin-top: 7px;
+}
+@media (max-width: 1024px) {
+  .team-members-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .team-section-intro {
+    margin-bottom: 28px;
+  }
+  .team-members-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .team-member-card {
+    padding: 22px;
+  }
+}
