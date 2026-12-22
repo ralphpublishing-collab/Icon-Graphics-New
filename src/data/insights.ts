@@ -74,7 +74,7 @@ export const insights: Insight[] = [
   {
     slug: 'plan-your-business-website',
     title: 'Business Website Design That Converts',
-    category: 'Website Design',
+    category: 'Website Design & Development',
     summary:
       'Before thinking about animations, color schemes, or layout trends, the most critical question is: what is the user’s journey?',
     published: '2026-11-01',
@@ -294,7 +294,7 @@ export const insightTopics = [
   'Branding & Graphic Design',
   'Photography & Photo Editing',
   'Video Production & Editing',
-  'Website Design',
+  'Website Design & Development',
   'Social Media Management & Content Creation',
   'Digital Marketing',
   'Writing & Copywriting',
