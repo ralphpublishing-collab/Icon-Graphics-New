@@ -6285,6 +6285,7 @@ img, video, iframe {
   }
 }
 
+/* Final production touch: keep concept labels legible on narrow screens. */
 .concept-pill {
   max-width: calc(100% - 20px);
   white-space: normal;
