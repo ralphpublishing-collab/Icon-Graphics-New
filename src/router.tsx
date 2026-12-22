@@ -8,11 +8,12 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     defaultErrorComponent: () => (
-      <main className="notfound wrap">
+      <main className="wrap notfound-section">
+        <span className="kicker">Unexpected Error</span>
         <h1>A small interruption.</h1>
         <p>This page could not load. Please try again.</p>
-        <a className="button yellow" href="/">
-          Return home
+        <a className="btn btn-primary" href="/">
+          Return Home
         </a>
       </main>
     ),

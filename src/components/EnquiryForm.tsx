@@ -1,17 +1,24 @@
 import { useEffect, useState } from 'react'
 import { track } from '../lib/analytics'
 import { services } from '../data/site'
-export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }) {
-  const [state, setState] = useState<'idle' | 'sending' | 'success' | 'partial' | 'error'>(
-    'idle',
-  )
+
+export function EnquiryForm({
+  initialMessage = '',
+}: {
+  initialMessage?: string
+}) {
+  const [state, setState] = useState<
+    'idle' | 'sending' | 'success' | 'partial' | 'error'
+  >('idle')
   const [fileError, setFileError] = useState('')
   const [message, setMessage] = useState(initialMessage)
+
   useEffect(() => {
     const starter = new URLSearchParams(window.location.search).get('starter')
     if (starter) setMessage(starter.slice(0, 6000))
     else if (initialMessage) setMessage(initialMessage)
   }, [initialMessage])
+
   async function submit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     if (state === 'sending') return
@@ -46,8 +53,16 @@ export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }
         body,
         signal: AbortSignal.timeout(30000),
       })
-      const result = await r.json().catch(() => null) as { ok?: boolean; saved?: boolean } | null
-      if ((!r.ok && result?.saved !== true) || (result?.ok !== true && result?.saved !== true)) throw new Error()
+      const result = (await r.json().catch(() => null)) as {
+        ok?: boolean
+        saved?: boolean
+      } | null
+      if (
+        (!r.ok && result?.saved !== true) ||
+        (result?.ok !== true && result?.saved !== true)
+      ) {
+        throw new Error()
+      }
       track('enquiry_submitted', { form: 'project-enquiry' })
       setState(result?.ok === true ? 'success' : 'partial')
       form.reset()
@@ -55,20 +70,29 @@ export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }
       setState('error')
     }
   }
+
   return state === 'success' || state === 'partial' ? (
     <div className="form-success" role="status">
-      <span style={{ fontSize: '26px', color: '#65dbed' }}>✓</span>
-      <h2>{state === 'success' ? 'Enquiry received.' : 'Your enquiry has been saved.'}</h2>
+      <span className="kicker">Submitted</span>
+      <h2>
+        {state === 'success'
+          ? 'Enquiry received.'
+          : 'Your enquiry has been saved.'}
+      </h2>
       <p>
         {state === 'success'
           ? 'Thank you for sharing your project. Rapheal Adebayo and the ICON GRAPHICS team will review your requirements and follow up within 24 hours.'
           : 'Your enquiry is safely saved, but one or more email notifications could not be delivered. Please contact us on WhatsApp if you need a prompt response.'}
       </p>
-      <div style={{ display: 'flex', gap: '14px', marginTop: '18px', flexWrap: 'wrap' }}>
-        <a className="button yellow small" href="/success/">
+      <div className="action-row" style={{ marginTop: 22 }}>
+        <a className="btn btn-primary btn-sm" href="/success/">
           View Confirmation Details
         </a>
-        <button type="button" className="button outline small" onClick={() => setState('idle')}>
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => setState('idle')}
+        >
           Send Another Enquiry
         </button>
       </div>
@@ -85,7 +109,12 @@ export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }
       <input type="hidden" name="form-name" value="project-enquiry" />
       <div className="form-honeypot" aria-hidden="true">
         <label htmlFor="project-enquiry-website">Leave this field empty</label>
-        <input id="project-enquiry-website" name="bot-field" tabIndex={-1} autoComplete="off" />
+        <input
+          id="project-enquiry-website"
+          name="bot-field"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
       <fieldset disabled={state === 'sending'}>
         <div className="form-grid">
@@ -158,10 +187,21 @@ export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }
           </label>
           <label className="full">
             Additional services (optional; select more than one if needed)
-            <select name="additional-services" multiple size={4} aria-describedby="additional-services-help">
-              {services.map((s) => <option key={s.id} value={s.title}>{s.title}</option>)}
+            <select
+              name="additional-services"
+              multiple
+              size={4}
+              aria-describedby="additional-services-help"
+            >
+              {services.map((s) => (
+                <option key={s.id} value={s.title}>
+                  {s.title}
+                </option>
+              ))}
             </select>
-            <small id="additional-services-help">Hold Ctrl (Windows) or Command (Mac) to select multiple services.</small>
+            <small id="additional-services-help">
+              Hold Ctrl (Windows) or Command (Mac) to select multiple services.
+            </small>
           </label>
           <label>
             Budget currency
@@ -239,6 +279,7 @@ export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }
             </select>
           </label>
         </div>
+
         <label className="consent">
           <input name="consent" value="agreed" type="checkbox" required />
           <span>
@@ -246,27 +287,29 @@ export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }
             being contacted about my enquiry.
           </span>
         </label>
+
         {fileError && (
-          <p className="error" role="alert">
+          <div className="form-alert" role="alert">
             {fileError}
-          </p>
-        )}
-        {state === 'error' && (
-          <div className="error" role="alert" style={{ marginBottom: '14px' }}>
-            <p style={{ margin: '0 0 8px' }}>
-              Your enquiry could not be sent automatically. Please try again or message our founder directly on WhatsApp.
-            </p>
-            <a href="/failure/" className="text-link form-error-link">
-              View alternative direct contact channels
-            </a>
           </div>
         )}
-        <button className="button yellow" type="submit">
+        {state === 'error' && (
+          <div className="form-alert" role="alert">
+            <p>
+              Your enquiry could not be sent automatically. Please try again or
+              message our founder directly on WhatsApp.
+            </p>
+            <a href="/failure/">View alternative direct contact channels</a>
+          </div>
+        )}
+
+        <button className="btn btn-primary btn-lg" type="submit">
           {state === 'sending' ? 'Sending enquiry…' : 'Send Project Enquiry'}
         </button>
         <p className="fine">
           We aim to respond within one business day. Your information and any
-          reference files are handled under our <a href="/privacy/">Privacy Policy</a>.
+          reference files are handled under our{' '}
+          <a href="/privacy/">Privacy Policy</a>.
         </p>
       </fieldset>
     </form>
