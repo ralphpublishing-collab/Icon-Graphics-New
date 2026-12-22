@@ -388,7 +388,7 @@ export const services: ServiceDetail[] = [
 ]
 
 export const pricingDisclaimer =
-  'Basic, Standard and Premium packages are scoped around deliverables and timelines. Quick single-asset graphic tasks start from ₦3,000 for eligible single-asset tasks; international USD quotations are provided separately at invoicing; larger brand identity, website, video production and corporate documentation projects are custom-quoted within 24 hours. Ad spend for digital marketing is funded separately by the client.'
+  'Basic, Standard and Premium packages are scoped around agreed deliverables and timelines. Eligible single-asset tasks start from ₦3,000. International clients receive a separate USD quotation at invoicing; larger brand identity, website, video production and corporate documentation projects are custom-quoted within 24 hours. Ad spend for digital marketing is funded separately by the client.'
 
 export type Project = {
   id: string
