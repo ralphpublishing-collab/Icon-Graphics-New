@@ -29,6 +29,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>https://icongraphics.com.ng/faq/</loc></url>
   <url><loc>https://icongraphics.com.ng/contact/</loc></url>
   <url><loc>https://icongraphics.com.ng/request-a-quote/</loc></url>
+  <url><loc>https://icongraphics.com.ng/onboarding/</loc></url>
   <url><loc>https://icongraphics.com.ng/privacy/</loc></url>
   <url><loc>https://icongraphics.com.ng/terms/</loc></url>
   <url><loc>https://icongraphics.com.ng/refund-cancellation/</loc></url>

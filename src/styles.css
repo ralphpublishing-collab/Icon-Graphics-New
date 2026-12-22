@@ -553,9 +553,9 @@ p + p {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 64px);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 60px);
+  align-items: center;
 }
 
 .hero-copy {
@@ -594,132 +594,86 @@ p + p {
   margin-top: 32px;
 }
 
-/* Showreel Visual Card */
-.showreel-card {
+/* 16:9 Brand Film Stage */
+.showreel-frame {
   position: relative;
   width: 100%;
-  height: 100%;
-  min-height: 360px;
+  min-width: 0;
+}
+
+.showreel-frame::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: calc(var(--radius-lg) + 14px);
+  background:
+    radial-gradient(55% 65% at 22% 28%, rgba(0, 194, 255, 0.14), transparent 72%),
+    radial-gradient(55% 65% at 80% 74%, rgba(255, 46, 122, 0.12), transparent 72%);
+  filter: blur(22px);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.showreel-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: #000000;
   border: 1px solid var(--line-strong);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 .showreel-video {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   background: #000000;
+  cursor: pointer;
 }
 
-.showreel-media {
+.showreel-controls {
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  background:
-    radial-gradient(60% 60% at 30% 25%, rgba(255, 184, 0, 0.08), transparent 70%),
-    radial-gradient(65% 65% at 75% 75%, rgba(0, 194, 255, 0.1), transparent 70%),
-    #000000;
-}
-
-.showreel-media img {
-  width: min(76%, 340px);
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  opacity: 0.92;
-  transition: transform 0.5s var(--ease);
-}
-
-.showreel-card:hover .showreel-media img {
-  transform: scale(1.03);
-}
-
-.showreel-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(5, 5, 7, 0.35) 0%,
-    rgba(5, 5, 7, 0.12) 45%,
-    rgba(5, 5, 7, 0.88) 100%
-  );
-  pointer-events: none;
-}
-
-.showreel-meta-top {
-  position: absolute;
-  top: 20px;
-  left: 22px;
-  right: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(244, 245, 248, 0.82);
-  pointer-events: none;
-}
-
-.showreel-play-btn {
-  position: relative;
+  right: 12px;
+  bottom: 12px;
   z-index: 2;
-  width: 72px;
-  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.showreel-ctrl-btn {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  background: rgba(5, 5, 7, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(5, 5, 7, 0.68);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.92);
   display: grid;
   place-items: center;
-  padding-left: 3px;
-  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    color 0.18s var(--ease),
+    transform 0.18s var(--ease);
 }
 
-.showreel-play-btn:hover {
-  transform: scale(1.06);
+.showreel-ctrl-btn:hover {
   background: var(--cta-bg);
   color: var(--cta-ink);
   border-color: #ffffff;
+  transform: scale(1.05);
 }
 
-.showreel-caption {
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 20px;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  pointer-events: none;
-}
-
-.showreel-caption strong {
-  display: block;
-  font-family: 'Manrope', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.showreel-caption span {
-  font-size: 12.5px;
-  color: rgba(244, 245, 248, 0.78);
+.showreel-ctrl-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Full-width 4-column studio strip directly below Hero split */
@@ -3424,8 +3378,7 @@ p + p {
     grid-template-columns: 1fr;
   }
   .showreel-card {
-    min-height: 300px;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
   }
   .faq-sticky,
   .case-summary-sticky {

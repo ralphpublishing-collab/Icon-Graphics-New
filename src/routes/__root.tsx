@@ -27,20 +27,6 @@ export const Route = createRootRoute({
     ],
     meta: [
       {
-        property: 'og:image',
-        content: 'https://icongraphics.com.ng/img/logo-reference.png',
-      },
-      {
-        property: 'og:image:alt',
-        content: 'ICON GRAPHICS original multicoloured iG logo',
-      },
-      { property: 'og:site_name', content: 'ICON GRAPHICS' },
-      { property: 'og:locale', content: 'en_NG' },
-      {
-        name: 'twitter:image',
-        content: 'https://icongraphics.com.ng/img/logo-reference.png',
-      },
-      {
         charSet: 'utf-8',
       },
       {
@@ -48,11 +34,21 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
+        name: 'theme-color',
+        content: '#050507',
+      },
+      {
         title: siteName,
       },
       {
         name: 'description',
         content: siteDescription,
+      },
+      { property: 'og:site_name', content: 'ICON GRAPHICS' },
+      { property: 'og:locale', content: 'en_NG' },
+      {
+        property: 'og:type',
+        content: 'website',
       },
       {
         property: 'og:title',
@@ -63,12 +59,46 @@ export const Route = createRootRoute({
         content: siteDescription,
       },
       {
-        property: 'og:type',
-        content: 'website',
+        property: 'og:image',
+        content: 'https://icongraphics.com.ng/img/og-card.png',
+      },
+      {
+        property: 'og:image:type',
+        content: 'image/png',
+      },
+      {
+        property: 'og:image:width',
+        content: '1200',
+      },
+      {
+        property: 'og:image:height',
+        content: '630',
+      },
+      {
+        property: 'og:image:alt',
+        content:
+          'ICON GRAPHICS – Creative, Media and Digital Solutions with original multicoloured iG logo',
       },
       {
         name: 'twitter:card',
         content: 'summary_large_image',
+      },
+      {
+        name: 'twitter:title',
+        content: siteName,
+      },
+      {
+        name: 'twitter:description',
+        content: siteDescription,
+      },
+      {
+        name: 'twitter:image',
+        content: 'https://icongraphics.com.ng/img/og-card.png',
+      },
+      {
+        name: 'twitter:image:alt',
+        content:
+          'ICON GRAPHICS – Creative, Media and Digital Solutions with original multicoloured iG logo',
       },
     ],
   }),
@@ -99,10 +129,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                   '@type': ['Organization', 'ProfessionalService'],
                   '@id': 'https://icongraphics.com.ng/#organization',
                   name: 'ICON GRAPHICS',
-                  url: 'https://icongraphics.com.ng',
+                  url: 'https://icongraphics.com.ng/',
                   description: site.description,
                   slogan: 'Design. Create. Produce. Connect.',
-                  logo: 'https://icongraphics.com.ng/img/logo-reference.png',
+                  logo: 'https://icongraphics.com.ng/img/logo.png',
+                  image: 'https://icongraphics.com.ng/img/og-card.png',
                   email: 'hello@icongraphics.com.ng',
                   telephone: '+2348086714454',
                   address: {
@@ -135,7 +166,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                   '@type': 'Service',
                   name: service.title,
                   description: service.description,
-                  url: 'https://icongraphics.com.ng/services#' + service.id,
+                  url: 'https://icongraphics.com.ng/services/#' + service.id,
                   provider: {
                     '@id': 'https://icongraphics.com.ng/#organization',
                   },

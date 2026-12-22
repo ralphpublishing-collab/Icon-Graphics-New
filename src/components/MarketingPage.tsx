@@ -95,55 +95,136 @@ function PlayIcon({ size = 24 }: { size?: number }) {
   )
 }
 
-function Showreel() {
-  const [playing, setPlaying] = useState(false)
-  if (!SHOWREEL_VIDEO?.video) return null
+const HERO_BRAND_VIDEO =
+  '/assets/aistudio/Professionally_animate_from_scratch_3374136e_fcb68277.mp4'
+
+function PauseIcon({ size = 16 }: { size?: number }) {
   return (
-    <div className="showreel-card">
-      {playing ? (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="5" width="4.2" height="14" rx="1" fill="currentColor" />
+      <rect x="13.8" y="5" width="4.2" height="14" rx="1" fill="currentColor" />
+    </svg>
+  )
+}
+
+function VolumeIcon({ muted }: { muted: boolean }) {
+  return muted ? (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M11 5 6 9H2v6h4l5 4V5z" />
+      <line x1="22" y1="9" x2="16" y2="15" />
+      <line x1="16" y1="9" x2="22" y2="15" />
+    </svg>
+  ) : (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M11 5 6 9H2v6h4l5 4V5z" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+  )
+}
+
+function Showreel() {
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [isMuted, setIsMuted] = useState(true)
+
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) {
+      el.pause()
+      return
+    }
+    const playPromise = el.play()
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        setIsPlaying(false)
+      })
+    }
+  }, [])
+
+  const togglePlay = () => {
+    const el = videoRef.current
+    if (!el) return
+    if (el.paused) {
+      el.play().catch(() => {})
+      track('showreel_play', { asset: 'hero_brand_film' })
+    } else {
+      el.pause()
+    }
+  }
+
+  const toggleMute = () => {
+    const el = videoRef.current
+    if (!el) return
+    const nextMuted = !el.muted
+    el.muted = nextMuted
+    setIsMuted(nextMuted)
+    if (!nextMuted && el.paused) {
+      el.play().catch(() => {})
+    }
+  }
+
+  return (
+    <div className="showreel-frame">
+      <div className="showreel-card">
         <video
+          ref={videoRef}
           className="showreel-video"
-          src={SHOWREEL_VIDEO.video}
-          controls
-          autoPlay
+          src={HERO_BRAND_VIDEO}
+          poster="/img/hero-brand-poster.jpg"
+          muted={isMuted}
+          loop
           playsInline
-          aria-label={SHOWREEL_VIDEO.title + ' promotional video'}
+          preload="metadata"
+          aria-label="ICON GRAPHICS brand animation video"
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onClick={togglePlay}
         />
-      ) : (
-        <>
-          <div className="showreel-media">
-            <img
-              src="/img/logo.png"
-              alt="ICON GRAPHICS emblem"
-              width={480}
-              height={480}
-              fetchPriority="high"
-            />
-          </div>
-          <div className="showreel-scrim" aria-hidden="true" />
-          <div className="showreel-meta-top">
-            <span>Studio Showreel</span>
-            <span>Design · Media · Digital</span>
-          </div>
+        <div className="showreel-controls" role="group" aria-label="Brand video controls">
           <button
             type="button"
-            className="showreel-play-btn"
-            onClick={() => {
-              setPlaying(true)
-              track('showreel_play', { project: SHOWREEL_VIDEO.id })
-            }}
-            aria-label={'Play the ' + SHOWREEL_VIDEO.title + ' promotional video'}
+            className="showreel-ctrl-btn"
+            onClick={togglePlay}
+            aria-label={isPlaying ? 'Pause brand video' : 'Play brand video'}
           >
-            <PlayIcon size={26} />
+            {isPlaying ? <PauseIcon size={15} /> : <PlayIcon size={15} />}
           </button>
-          <div className="showreel-caption">
-            <div>
-              <strong>Watch our video work</strong>
-              <span>Featured promo: {SHOWREEL_VIDEO.title}</span>
-            </div>
-          </div>
-        </>
-      )}
+          <button
+            type="button"
+            className="showreel-ctrl-btn"
+            onClick={toggleMute}
+            aria-label={isMuted ? 'Unmute brand video' : 'Mute brand video'}
+            aria-pressed={!isMuted}
+          >
+            <VolumeIcon muted={isMuted} />
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
