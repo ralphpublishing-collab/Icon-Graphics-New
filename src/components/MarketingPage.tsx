@@ -1608,7 +1608,7 @@ function VideoPreview({ label }: { label: string }) {
     <div className="art svc-visual svc-video">
       <div
         role="img"
-        aria-label={label + ' (concept preview)'}
+        aria-label={label + ' (concept project)'}
         className="svc-fill"
       >
         <PreviewPhoto url={PREVIEW_PHOTOS.video} />
@@ -1641,7 +1641,7 @@ function VideoPreview({ label }: { label: string }) {
         </span>
         <span className="svc-time">01:30</span>
       </div>
-      <span className="concept-pill">CONCEPT PREVIEW</span>
+      <span className="concept-pill">CONCEPT PROJECT</span>
     </div>
   )
 }
@@ -1667,11 +1667,11 @@ export function ServicePreview({
           <div
             className={'art svc-visual svc-' + id}
             role="img"
-            aria-label={meta.label + ' (concept preview)'}
+            aria-label={meta.label + ' (concept project)'}
           >
             <PreviewVisual id={id} />
           </div>
-          <span className="concept-pill">CONCEPT PREVIEW</span>
+          <span className="concept-pill">CONCEPT PROJECT</span>
         </div>
       )}
       <div className="project-info">
@@ -2220,7 +2220,7 @@ export function Terms() {
         </p>
         <h2>2. Payment Terms</h2>
         <p>
-          One-off projects are paid in two stages: <strong>50% deposit before work begins and 50% before final delivery</strong>. Monthly services are paid in advance at the start of each month. Advertising spend is paid separately by the client. Ad spend for digital advertising campaigns is funded separately by the client.
+          One-off projects are paid in two stages: <strong>50% deposit before work begins and 50% before final delivery</strong>. Monthly services are paid in advance at the start of each month. Advertising spend for digital campaigns is paid separately by the client.
         </p>
         <h2>3. Intellectual Property and Usage Rights</h2>
         <p>
