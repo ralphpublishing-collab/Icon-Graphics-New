@@ -1,11 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { track } from '../lib/analytics'
 import { services } from '../data/site'
-export function EnquiryForm() {
+export function EnquiryForm({ initialMessage = '' }: { initialMessage?: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'partial' | 'error'>(
     'idle',
   )
   const [fileError, setFileError] = useState('')
+  const [message, setMessage] = useState(initialMessage)
+  useEffect(() => {
+    const starter = new URLSearchParams(window.location.search).get('starter')
+    if (starter) setMessage(starter.slice(0, 6000))
+    else if (initialMessage) setMessage(initialMessage)
+  }, [initialMessage])
   async function submit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     if (state === 'sending') return
@@ -77,12 +83,10 @@ export function EnquiryForm() {
       aria-busy={state === 'sending'}
     >
       <input type="hidden" name="form-name" value="project-enquiry" />
-      <p hidden>
-        <label>
-          Leave this empty
-          <input name="bot-field" tabIndex={-1} />
-        </label>
-      </p>
+      <div className="form-honeypot" aria-hidden="true">
+        <label htmlFor="project-enquiry-website">Leave this field empty</label>
+        <input id="project-enquiry-website" name="bot-field" tabIndex={-1} autoComplete="off" />
+      </div>
       <fieldset disabled={state === 'sending'}>
         <div className="form-grid">
           <label>
@@ -147,8 +151,17 @@ export function EnquiryForm() {
               name="message"
               rows={5}
               required
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
               placeholder="Your goals, deliverables, and anything we should know…"
             />
+          </label>
+          <label className="full">
+            Additional services (optional; select more than one if needed)
+            <select name="additional-services" multiple size={4} aria-describedby="additional-services-help">
+              {services.map((s) => <option key={s.id} value={s.title}>{s.title}</option>)}
+            </select>
+            <small id="additional-services-help">Hold Ctrl (Windows) or Command (Mac) to select multiple services.</small>
           </label>
           <label>
             Budget currency
@@ -252,7 +265,8 @@ export function EnquiryForm() {
           {state === 'sending' ? 'Sending enquiry…' : 'Send Project Enquiry'}
         </button>
         <p className="fine">
-          Your information is used to respond to your enquiry.
+          We aim to respond within one business day. Your information and any
+          reference files are handled under our <a href="/privacy/">Privacy Policy</a>.
         </p>
       </fieldset>
     </form>
