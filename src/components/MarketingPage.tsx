@@ -1070,7 +1070,6 @@ export function Home() {
           <p>
             Based in Ilorin, Kwara State, Nigeria, ICON GRAPHICS is a founder-led creative, media and digital solutions agency serving ambitious businesses across Nigeria and worldwide.
           </p>
-          <p className="hero-cta-note">Use the Request a Quote or WhatsApp actions in the header to start a conversation.</p>
         </div>
         <div className="hero-showreel-wrap">
           <Showreel />
