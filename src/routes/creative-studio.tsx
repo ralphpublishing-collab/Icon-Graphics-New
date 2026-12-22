@@ -85,7 +85,7 @@ function CreativeStudio() {
             <button className="button yellow" type="button" onClick={generateMatch} disabled={matchLoading}>{matchLoading ? 'Thinking…' : 'Find my best-fit service'}</button>
             {match && <div className="creative-result" aria-live="polite"><span className="eyebrow">AI SERVICE RECOMMENDATION</span><h3>{match.service}</h3><p>{match.rationale}</p><p><strong>Suggested next step:</strong> {match.next_step}</p><a className="text-link" href="/services">Explore services ↗</a></div>}
             {matchError && <p className="creative-error" role="alert">{matchError}</p>}
-            <p className="creative-note">AI-generated guidance to help you choose a starting point. Our team will confirm the best scope for your project.</p>
+            <p className="creative-note">AI-generated guidance. Your goal is processed by our Creative Studio AI service to generate a recommendation; do not enter confidential or sensitive information. Our team will confirm the best scope for your project.</p>
           </section>
           <section className="creative-panel">
             <span className="eyebrow">02 / BUILD A CAMPAIGN STARTER</span>
