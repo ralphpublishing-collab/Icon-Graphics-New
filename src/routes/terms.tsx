@@ -12,9 +12,7 @@ export const Route = createFileRoute('/terms')({
       },
       { property: 'og:title', content: 'Terms of Service | ICON GRAPHICS' },
       {
-        property: 'og:description',
-        content:
-          'Website terms and the starting point for project discussions with ICON GRAPHICS.',
+        property: 'og:description', content: 'Read ICON GRAPHICS payment milestones, monthly service terms, revision scope, delivery conditions and client rights for projects in Nigeria and worldwide.',
       },
     ],
     links: [{ rel: 'canonical', href: 'https://icongraphics.com.ng/terms/' }],
