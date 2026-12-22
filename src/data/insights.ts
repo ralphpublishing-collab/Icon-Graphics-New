@@ -165,7 +165,7 @@ export const insights: Insight[] = [
   {
     slug: "why-brand-photography-matters",
     title: "Why Brand Photography Matters",
-    category: "Photography",
+    category: "Photography & Photo Editing",
     summary:
       "In a digital world, high-quality imagery is the fastest way to build trust and capture attention.",
     published: '2026-11-05',
@@ -186,7 +186,7 @@ export const insights: Insight[] = [
   {
     slug: "building-a-social-media-strategy",
     title: "Building a Social Media Strategy That Works",
-    category: "Social media",
+    category: "Social Media Management & Content Creation",
     summary:
       "Posting every day isn't a strategy. Here is how to build a social media presence that actually converts.",
     published: '2026-11-05',
@@ -207,7 +207,7 @@ export const insights: Insight[] = [
   {
     slug: "smart-digital-marketing-beyond-the-ads",
     title: "Smart Digital Marketing: Beyond the Ads",
-    category: "Digital marketing",
+    category: "Digital Marketing",
     summary:
       "Throwing money at ads won't save a bad strategy. Here is how to market with intention and data.",
     published: '2026-11-05',
@@ -228,7 +228,7 @@ export const insights: Insight[] = [
   {
     slug: "the-art-of-business-writing",
     title: "Business Writing: Clarity Over Complexity",
-    category: "Business writing",
+    category: "Writing & Copywriting",
     summary:
       "If your audience has to read a sentence twice to understand it, you've already lost them.",
     published: '2026-11-05',
@@ -249,7 +249,7 @@ export const insights: Insight[] = [
   {
     slug: "the-power-of-professional-documentation",
     title: "The Power of Professional Documentation",
-    category: "Business documentation",
+    category: "Business Documentation",
     summary:
       "Your pitch deck and company profile are your silent salespeople. Make sure they are doing their job.",
     published: '2026-11-05',
@@ -270,7 +270,7 @@ export const insights: Insight[] = [
   {
     slug: "sound-branding-the-power-of-audio",
     title: "Sound Branding: The Unseen Power of Audio",
-    category: "Audio production",
+    category: "Audio Production",
     summary:
       "How does your brand sound? The right audio production can elevate your media to the next level.",
     published: '2026-11-05',
