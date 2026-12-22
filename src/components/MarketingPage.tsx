@@ -2188,7 +2188,7 @@ export function Privacy() {
         <h2>2. How We Use Information</h2>
         <p>We use enquiry information to respond to you, prepare quotations, communicate about projects, provide services, manage payments and meet applicable legal obligations. Newsletter email addresses are used to send ICON GRAPHICS updates and relevant announcements. We do not sell personal information or use it for third-party advertising.</p>
         <h2>3. Service Providers and Form Processing</h2>
-        <p>Our website is hosted and protected through Cloudflare. Website enquiry and newsletter form submissions are received through the website form-processing setup. Resend is used for transactional email delivery and notifications connected with our forms. These providers process information only as needed to operate the website, transmit submissions or deliver related messages. We do not currently activate a third-party analytics tracking script on this website.</p>
+        <p>Our website is hosted and protected through Cloudflare. Project enquiry and newsletter submissions are sent through our Cloudflare form endpoint at forms-api.icongraphics.com.ng. Resend receives the form notification payload and delivers the related email notifications to ICON GRAPHICS. These providers process information only as needed to operate the website, transmit submissions or deliver related messages. These providers process information only as needed to operate the website, transmit submissions or deliver related messages. We do not currently activate a third-party analytics tracking script on this website.</p>
         <h2>4. Newsletter Choices</h2>
         <p>You may unsubscribe from newsletter messages at any time by using an unsubscribe option included in the message where available, or by emailing <a href="mailto:hello@icongraphics.com.ng">hello@icongraphics.com.ng</a> with the subject “Unsubscribe”. We will stop sending newsletter updates and retain only the minimum information needed to record and respect your request.</p>
         <h2>5. Lawful Basis and Data Retention</h2>
@@ -2213,7 +2213,7 @@ export function Terms() {
         description="Official commercial terms, payment milestones, usage rights, and engagement conditions for ICON GRAPHICS."
       />
       <article className="legal wrap">
-        <p>Last updated: November 2026</p>
+        <p>Last updated: December 2026</p>
         <h2>1. Scope and Agreement</h2>
         <p>
           These Terms of Service govern all creative, media, and digital services provided by ICON GRAPHICS (led by Rapheal Adebayo, Founder & Creative Director) to clients worldwide. Engaging our services or submitting a project agreement constitutes full acceptance of these terms.
