@@ -727,10 +727,11 @@ export function ProjectCard({ project }: { project: Project }) {
       </a>
       <div className="project-info">
         <div>
-          <p>{s.title}</p>
+          <p>{s.title}{project.location ? ' · ' + project.location : ''}</p>
           <h3>
             <a href={'/portfolio/' + project.id + '/'}>{project.title}</a>
           </h3>
+          <p className="project-card-summary">{project.description}</p>
         </div>
       </div>
       <WA
@@ -978,6 +979,11 @@ function Testimonials() {
               {t.location && (
                 <span className="testimonial-location">{t.location}</span>
               )}
+              {t.projectId && (
+                <a className="testimonial-case-link" href={'/portfolio/' + t.projectId + '/'}>
+                  View related case study
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -1117,7 +1123,7 @@ export function Home() {
           </p>
         </div>
         <div className="portfolio-preview-grid">
-          {projects.slice(0, 3).map((p) => (
+          {projects.slice(0, 5).map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}
         </div>
@@ -1251,7 +1257,7 @@ export function About() {
       <PageHero
         label="THE BRAND"
         title="Creative by nature. Intentional by design."
-        description="ICON GRAPHICS is a founder-led creative, media and digital solutions business. We connect ideas with purposeful execution for brands, businesses and individuals."
+        description="ICON GRAPHICS is a founder-led creative, media and digital solutions agency. We connect ideas with purposeful execution for brands, businesses and individuals."
       />
       <section className="section light">
         <div className="wrap about-grid">
@@ -1300,6 +1306,22 @@ export function About() {
               <p>{d}</p>
             </article>
           ))}
+        </div>
+      </section>
+      <section className="section about-services-section">
+        <div className="wrap">
+          <Label>NINE CORE DISCIPLINES</Label>
+          <h2>One creative, media and digital <em>partner.</em></h2>
+          <div className="about-services-grid">
+            {services.map((service, index) => (
+              <a className="about-service-card" href={'/services/#' + service.id} key={service.id}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <strong>Explore service</strong>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
       <section className="section founder-about-summary">
@@ -2087,6 +2109,12 @@ export function ProjectDetail({ project }: { project: Project }) {
           </div>
           <div>
             <p>{project.description}</p>
+            {project.deliverables?.length ? (
+              <section className="case-study-deliverables" aria-labelledby="deliverables-title">
+                <h3 id="deliverables-title">Deliverables completed</h3>
+                <ul>{project.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
+              </section>
+            ) : null}
             <div className="case-study-sections">
               {[
                 ['Project objectives', project.objectives],
