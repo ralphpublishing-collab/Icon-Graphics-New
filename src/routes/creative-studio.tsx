@@ -124,9 +124,7 @@ export const Route = createFileRoute('/creative-studio')({
     },
     { property: 'og:title', content: 'AI Creative Studio | ICON GRAPHICS' },
     {
-      property: 'og:description',
-      content:
-        'Explore creative service guidance, generate campaign ideas and send a project request to ICON GRAPHICS.',
+      property: 'og:description', content: 'Explore AI-assisted service guidance and campaign starter ideas, then send a project brief to ICON GRAPHICS in Nigeria or internationally.',
     },
     { property: 'og:url', content: 'https://icongraphics.com.ng/creative-studio/' },
   ], links: [{ rel: 'canonical', href: 'https://icongraphics.com.ng/creative-studio/' }] }),
