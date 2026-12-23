@@ -70,33 +70,7 @@ export function EnquiryForm({
     }
   }
 
-  return state === 'success' || state === 'partial' ? (
-    <div className="form-success" role="status" aria-live="polite">
-      <span className="kicker">Submitted</span>
-      <h2>
-        {state === 'success'
-          ? 'Enquiry received.'
-          : 'Your enquiry has been saved.'}
-      </h2>
-      <p>
-        {state === 'success'
-          ? 'Thank you for sharing your project. Rapheal Adebayo and the ICON GRAPHICS team will review your requirements and follow up within 24 hours.'
-          : 'Your enquiry is safely saved, but one or more email notifications could not be delivered. Please contact us on WhatsApp if you need a prompt response.'}
-      </p>
-      <div className="action-row" style={{ marginTop: 22 }}>
-        <a className="btn btn-primary btn-sm" href="/success/">
-          View Confirmation Details
-        </a>
-        <button
-          type="button"
-          className="btn btn-secondary btn-sm"
-          onClick={() => setState('idle')}
-        >
-          Send Another Enquiry
-        </button>
-      </div>
-    </div>
-  ) : (
+  return (
     <form
       name="project-enquiry"
       method="POST"
@@ -305,6 +279,36 @@ export function EnquiryForm({
         <button className="btn btn-primary btn-lg" type="submit">
           {state === 'sending' ? 'Sending enquiry…' : 'Send Project Enquiry'}
         </button>
+        {state === 'success' || state === 'partial' ? (
+          <div className="form-success" role="status" aria-live="polite">
+            <span className="kicker">Submitted</span>
+            <h2>
+              {state === 'success'
+                ? 'Enquiry received.'
+                : 'Your enquiry has been saved.'}
+            </h2>
+            <p>
+              {state === 'success'
+                ? 'Thank you for sharing your project. Rapheal Adebayo and the ICON GRAPHICS team will review your requirements and follow up within 24 hours.'
+                : 'Your enquiry is safely saved, but one or more email notifications could not be delivered. Please contact us on WhatsApp if you need a prompt response.'}
+            </p>
+            <div className="action-row" style={{ marginTop: 22 }}>
+              <a className="btn btn-primary btn-sm" href="/success/">
+                View Confirmation Details
+              </a>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  setState('idle')
+                  setMessage('')
+                }}
+              >
+                Send Another Enquiry
+              </button>
+            </div>
+          </div>
+        ) : null}
         <p className="fine">
           We aim to respond within one business day. Your information and any
           reference files are handled under our{' '}
