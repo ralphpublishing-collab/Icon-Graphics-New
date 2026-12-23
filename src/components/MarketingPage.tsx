@@ -265,6 +265,14 @@ export function NewsletterSignup() {
   const [newsletterNotice, setNewsletterNotice] = useState(
     'Thank you for subscribing. We look forward to connecting.',
   )
+  const newsletterSuccessRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (submitted) {
+      newsletterSuccessRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      newsletterSuccessRef.current?.focus({ preventScroll: true })
+    }
+  }, [submitted])
 
   async function handleNewsletter(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -318,7 +326,7 @@ export function NewsletterSignup() {
       </div>
       <div>
         {submitted ? (
-          <div className="newsletter-success" role="status">
+          <div className="newsletter-success" role="status" aria-live="polite" tabIndex={-1} ref={newsletterSuccessRef}>
             {newsletterNotice}
           </div>
         ) : (
