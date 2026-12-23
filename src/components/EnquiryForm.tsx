@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { track } from '../lib/analytics'
 import { services } from '../data/site'
 
@@ -12,15 +12,6 @@ export function EnquiryForm({
   >('idle')
   const [fileError, setFileError] = useState('')
   const [message, setMessage] = useState(initialMessage)
-  const successRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    if (state === 'success' || state === 'partial') {
-      successRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      successRef.current?.focus({ preventScroll: true })
-    }
-  }, [state])
-
   useEffect(() => {
     const starter = new URLSearchParams(window.location.search).get('starter')
     if (starter) setMessage(starter.slice(0, 6000))
@@ -80,7 +71,7 @@ export function EnquiryForm({
   }
 
   return state === 'success' || state === 'partial' ? (
-    <div className="form-success" role="status" aria-live="polite" tabIndex={-1} ref={successRef}>
+    <div className="form-success" role="status" aria-live="polite">
       <span className="kicker">Submitted</span>
       <h2>
         {state === 'success'
