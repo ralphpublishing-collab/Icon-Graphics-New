@@ -8,7 +8,7 @@ export const Route = createFileRoute('/services')({
       {
         name: 'description',
         content:
-          'Explore nine creative services: branding, photography, video, websites, social media, marketing, writing, business documentation and audio.',
+          'Ilorin-based creative agency serving clients worldwide. Explore graphic design, branding, website development, video production, digital marketing and more.',
       },
       {
         property: 'og:title',
@@ -17,7 +17,7 @@ export const Route = createFileRoute('/services')({
       {
         property: 'og:description',
         content:
-          'Explore nine creative services: branding, photography, video, websites, social media, marketing, writing, business documentation and audio.',
+          'Ilorin-based creative agency serving clients worldwide. Explore graphic design, branding, website development, video production, digital marketing and more.',
       },
     ],
     links: [{ rel: 'canonical', href: 'https://icongraphics.com.ng/services/' }],
