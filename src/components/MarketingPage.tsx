@@ -348,7 +348,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <a href="mailto:hello@icongraphics.com.ng">
               hello@icongraphics.com.ng
             </a>
-            <a href={whatsapp()}>+234 808 671 4454</a>
+            <a href="tel:+2348086714454">+234 808 671 4454</a>
             <a href="tel:+2348163677909">+234 816 367 7909</a>
             <div className="location-block">
               <span className="location-label">HEADQUARTERS</span>
@@ -2126,7 +2126,7 @@ export function Contact({ quote = false }: { quote?: boolean }) {
                 hello@icongraphics.com.ng
               </a>
               <small>WHATSAPP</small>
-              <a href={whatsapp()}>+234 808 671 4454</a>
+              <a href="tel:+2348086714454">+234 808 671 4454</a>
               <a href="tel:+2348163677909">+234 816 367 7909</a>
               <small>WEBSITE</small>
               <a href="https://icongraphics.com.ng">icongraphics.com.ng</a>
