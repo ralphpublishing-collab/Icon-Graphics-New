@@ -1850,22 +1850,6 @@ export function Portfolio({ initialFilter }: { initialFilter?: string }) {
             ))}
           </div>
 
-          <div className="portfolio-bottom-cta">
-            <h3>Looking for work tailored to your industry?</h3>
-            <p>
-              Tell us about your business goals and preferred direction. We will
-              recommend the right scope and timeline within 24 hours.
-            </p>
-            <div
-              className="action-row"
-              style={{ justifyContent: 'center', marginTop: 0 }}
-            >
-              <a className="btn btn-primary" href="/request-a-quote/">
-                Request a Quote
-                <ArrowRight />
-              </a>
-              <WA className="btn btn-secondary">Chat on WhatsApp</WA>
-            </div>
           </div>
         </div>
       </section>
