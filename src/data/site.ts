@@ -17,7 +17,7 @@ export const whatsapp = (
 export const socials = [
   ['Instagram', 'https://instagram.com/icongraphicshub'],
   ['TikTok', 'https://tiktok.com/@icongraphicshub'],
-  ['X', 'https://x.com/icongraphicshub'],
+
   ['YouTube', 'https://youtube.com/@icongraphicshub'],
 ]
 
