@@ -1038,7 +1038,7 @@ export function Process() {
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div>
-                <h3>{step}</h3>
+                <h2>{step}</h2>
                 <p>{processDescriptions[i]}</p>
               </div>
             </article>
@@ -2006,7 +2006,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 ← Back to Portfolio
               </a>
               <div className="case-summary-card">
-                <h3>Project Summary</h3>
+                <h2>Project Summary</h2>
                 <dl>
                   <div>
                     <dt>Client</dt>
