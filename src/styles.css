@@ -3493,3 +3493,8 @@ p + p {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Optional verified professional links on About team cards */
+.team-profile-links { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
+.team-profile-links a { color:inherit; text-underline-offset:.2em; font-size:.875rem; }
+.team-profile-links a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }

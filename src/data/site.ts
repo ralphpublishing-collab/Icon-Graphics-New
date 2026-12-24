@@ -32,6 +32,8 @@ export interface TeamMember {
   photo: string
   alt: string
   isFounder?: boolean
+  linkedinUrl?: string
+  portfolioUrl?: string
 }
 
 export const teamMembers: TeamMember[] = [
@@ -723,6 +725,7 @@ export const testimonials = [
     quote:
       'Our brochure presents the services and packages clearly, and the business cards carry that same elegant feel. Both pieces are well suited to the bridal glam and photoshoot clients we serve.',
   },
+  /* Removed unverified generic international testimonials.
   {
     name: 'James Harrison',
     role: 'Operations Lead',
@@ -741,6 +744,7 @@ export const testimonials = [
     quote:
       'The packaging and digital campaign graphics brought our Africa-focused product line together with a strong, consistent look. The work was handled with care and delivered on schedule, which made the process easy for our team.',
   },
+  */
 ]
 
 export const process = [

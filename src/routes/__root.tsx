@@ -1,5 +1,5 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-import { site, services, socials } from '../data/site'
+import { site, services, socials, teamMembers } from '../data/site'
 import { NotFoundPage } from '../components/NotFoundPage'
 
 import '../styles.css'
@@ -156,12 +156,18 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                     availableLanguage: ['English'],
                   },
                   sameAs: socials.map(([, url]) => url),
-                  founder: {
-                    '@type': 'Person',
-                    name: 'Rapheal Adebayo',
-                    jobTitle: 'Founder & Creative Director',
-                  },
+                  founder: { '@id': 'https://icongraphics.com.ng/#person-rapheal-adebayo' },
+                  employee: teamMembers.map((member) => ({ '@id': 'https://icongraphics.com.ng/#person-' + member.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') })),
                 },
+                ...teamMembers.map((member) => ({
+                  '@type': 'Person',
+                  '@id': 'https://icongraphics.com.ng/#person-' + member.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                  name: member.name,
+                  jobTitle: member.role,
+                  worksFor: { '@id': 'https://icongraphics.com.ng/#organization' },
+                  ...(member.isFounder ? { url: 'https://icongraphics.com.ng/founder/', image: 'https://icongraphics.com.ng' + member.photo } : {}),
+                  ...((member.linkedinUrl || member.portfolioUrl) ? { sameAs: [member.linkedinUrl, member.portfolioUrl].filter(Boolean) } : {}),
+                })),
                 ...services.map((service) => ({
                   '@type': 'Service',
                   name: service.title,

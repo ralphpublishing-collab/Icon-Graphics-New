@@ -799,6 +799,7 @@ export function TeamSection({
   emphasis = 'creative team.',
   description = 'Founder-led direction backed by dedicated creative collaborators focused on clear communication and refined execution.',
   alt = false,
+  showProfiles = false,
 }: {
   id?: string
   label?: string
@@ -807,6 +808,7 @@ export function TeamSection({
   description?: string
   light?: boolean
   alt?: boolean
+  showProfiles?: boolean
 }) {
   return (
     <section
@@ -846,6 +848,12 @@ export function TeamSection({
                 )}
                 <h3>{member.name}</h3>
                 <p>{member.role}</p>
+                {showProfiles && (member.linkedinUrl || member.portfolioUrl) && (
+                  <div className="team-profile-links">
+                    {member.linkedinUrl && <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`}>LinkedIn ↗</a>}
+                    {member.portfolioUrl && <a href={member.portfolioUrl} target="_blank" rel="noopener noreferrer" aria-label={`${member.name}'s portfolio`}>Portfolio ↗</a>}
+                  </div>
+                )}
               </div>
             </article>
           ))}
@@ -1232,7 +1240,7 @@ export function Home() {
       <ServicesOverview />
       <IconDifference />
       <AboutFounderSection />
-      <TeamSection alt />
+      <TeamSection alt label="Core Team" title="Meet the people" emphasis="behind the work." />
       <Testimonials />
 
       <section className="section section-alt">
@@ -1413,7 +1421,7 @@ export function About() {
       </section>
 
       <IconDifference />
-      <TeamSection />
+      <TeamSection showProfiles />
     </Layout>
   )
 }
