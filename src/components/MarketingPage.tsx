@@ -964,7 +964,7 @@ function Testimonials() {
           <div className="section-header-copy">
             <span className="kicker">Client Perspectives</span>
             <h2 id="testimonials-heading">
-              Trusted by brands across <em>Nigeria, UK &amp; US.</em>
+              Trusted by brands across <em>Nigeria.</em>
             </h2>
           </div>
           <a
