@@ -1850,7 +1850,6 @@ export function Portfolio({ initialFilter }: { initialFilter?: string }) {
             ))}
           </div>
 
-          </div>
         </div>
       </section>
     </Layout>
