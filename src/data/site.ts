@@ -725,26 +725,6 @@ export const testimonials = [
     quote:
       'Our brochure presents the services and packages clearly, and the business cards carry that same elegant feel. Both pieces are well suited to the bridal glam and photoshoot clients we serve.',
   },
-  /* Removed unverified generic international testimonials.
-  {
-    name: 'James Harrison',
-    role: 'Operations Lead',
-    brand: 'Global Trade Connect',
-    location: 'United Kingdom',
-    projectId: 'global-trade-connect',
-    quote:
-      'The pitch decks, business proposals and corporate profile layouts give our export-focused projects a much clearer presentation. Communication was straightforward throughout, and the finished work meets the international standards we need.',
-  },
-  {
-    name: 'Lisa Carter',
-    role: 'Brand Manager',
-    brand: 'Nova Global Brands',
-    location: 'United States',
-    projectId: 'nova-global-brands',
-    quote:
-      'The packaging and digital campaign graphics brought our Africa-focused product line together with a strong, consistent look. The work was handled with care and delivered on schedule, which made the process easy for our team.',
-  },
-  */
 ]
 
 export const process = [
