@@ -558,9 +558,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <a href="mailto:hello@icongraphics.com.ng">
                   hello@icongraphics.com.ng
                 </a>
-                <a href={whatsapp()} target="_blank" rel="noopener noreferrer">
-                  +234 808 671 4454
-                </a>
+                <a href="tel:+2348086714454">+234 808 671 4454</a>
+                <a href="tel:+2348163677909">+234 816 367 7909</a>
               </div>
               <LocationBlock />
               <p className="footer-founder-note">
@@ -2092,9 +2091,8 @@ export function Contact({ quote = false }: { quote?: boolean }) {
               </div>
               <div>
                 <small>WhatsApp</small>
-                <a href={whatsapp()} target="_blank" rel="noopener noreferrer">
-                  +234 808 671 4454
-                </a>
+                <a href="tel:+2348086714454">+234 808 671 4454</a>
+                <a href="tel:+2348163677909">+234 816 367 7909</a>
               </div>
             </div>
             <LocationBlock />
