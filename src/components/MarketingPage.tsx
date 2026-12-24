@@ -399,7 +399,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export function SocialLinks() {
   return (
     <div className="socials">
-      {socials.map(([name, url], i) => (
+      {socials.map(([name, url]) => (
         <a
           href={url}
           key={name}
@@ -417,22 +417,25 @@ export function SocialLinks() {
             strokeWidth="1.5"
             aria-hidden="true"
           >
-            {i === 0 ? (
+            {name === 'Instagram' ? (
               <>
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r=".7" />
               </>
-            ) : i === 1 ? (
+            ) : name === 'TikTok' ? (
               <path d="M14 3v12a4 4 0 1 1-4-4m4-8c0 4 3 6 6 6" />
-            ) : i === 2 ? (
-              <path d="m4 3 16 18h-5L4 3h5L20 21M20 3 4 21" />
-            ) : (
+            ) : name === 'YouTube' ? (
               <>
                 <rect x="2" y="5" width="20" height="14" rx="4" />
                 <path d="m10 9 5 3-5 3Z" />
               </>
-            )}
+            ) : name === 'LinkedIn' ? (
+              <>
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
+              </>
+            ) : null}
           </svg>
         </a>
       ))}
