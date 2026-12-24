@@ -1843,6 +1843,7 @@ export function Portfolio({ initialFilter }: { initialFilter?: string }) {
             Showing {visible.length}{' '}
             {visible.length === 1 ? 'case study' : 'case studies'}
           </p>
+          <h2 className="sr-only">Client case studies</h2>
           <div className="case-grid">
             {visible.map((p) => (
               <ProjectCard key={p.id} project={p} />
