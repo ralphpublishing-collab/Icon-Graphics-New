@@ -146,7 +146,7 @@ export const insights: Insight[] = [
     title: "The Power of Visual Communication",
     category: "Branding & Graphic Design",
     summary:
-      "Design is more than just making things look pretty. It's how your brand speaks before you say a single word.",
+      "What is visual communication? Explore its types, examples and importance for building a clear, memorable brand that earns customer trust.",
     published: '2026-11-05',
     readingMinutes: 2,
     art: "design",
@@ -158,7 +158,7 @@ export const insights: Insight[] = [
     content:
       "Graphic design is the art of using visual elements—typography, color, imagery, and layout—to communicate a specific message. Great design doesn't just look good; it guides the viewer's eye, evokes emotion, and drives action. A logo is the face of your brand, but your overall design system is its personality. When businesses invest in cohesive graphic design, they establish immediate credibility.",
     paragraphs: [
-      "It's about creating a visual hierarchy that guides the user's eye exactly where you want it to go. Every element should have a purpose, and every layout should tell a story before the user even reads the text.",
+      "Visual communication is the use of images, typography, colour, symbols and layout to share ideas without relying on words alone. Examples include logos, infographics, signage, packaging and website layouts. Its importance lies in helping people understand information quickly and recognise a brand consistently. Visual hierarchy guides the viewer's eye towards the most important message; contrast, spacing and scale make that message easier to find.",
       "Whether it's a social media flyer, a massive billboard, or a business card, consistency and clarity are key. When visual communication is aligned with your brand strategy, it builds instant recognition, separates you from competitors, and fosters long-term trust with your audience.",
     ],
   },
