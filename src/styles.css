@@ -1302,7 +1302,7 @@ p + p {
   padding-top: 3px;
 }
 
-.process-step-item h3 {
+.process-step-item h2 {
   font-size: 1.15rem;
   color: var(--text);
 }
@@ -2485,7 +2485,7 @@ p + p {
   border: 1px solid var(--line);
 }
 
-.case-summary-card h3 {
+.case-summary-card h2 {
   font-size: 13px;
   font-weight: 700;
   color: var(--accent);
