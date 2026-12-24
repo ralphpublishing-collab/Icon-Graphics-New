@@ -17,8 +17,8 @@ export const whatsapp = (
 export const socials = [
   ['Instagram', 'https://instagram.com/icongraphicshub'],
   ['TikTok', 'https://tiktok.com/@icongraphicshub'],
-
   ['YouTube', 'https://youtube.com/@icongraphicshub'],
+  ['LinkedIn', 'https://www.linkedin.com/in/rapheal-adebayo/'],
 ]
 
 export const founderPortraits = {
