@@ -1385,6 +1385,19 @@ export function About() {
             </div>
           </div>
 
+          <div className="section-header" style={{ marginTop: '3rem' }}>
+            <div className="section-header-copy">
+              <span className="kicker">Trust &amp; Credentials</span>
+              <h2>SMEDAN Recognised <em>Business.</em></h2>
+              <p>
+                ICON GRAPHICS holds a Certificate of Registration issued by the
+                Small and Medium Enterprises Development Agency of Nigeria (SMEDAN).
+                This recognition supports our commitment to professional creative and
+                digital services for businesses in Nigeria and worldwide.
+              </p>
+            </div>
+          </div>
+
           <div className="values-grid">
             {STUDIO_VALUES.map(([title, text]) => (
               <article key={title} className="value-card">
