@@ -143,10 +143,10 @@ export const insights: Insight[] = [
   },
   {
     slug: "the-power-of-visual-communication",
-    title: "The Power of Visual Communication",
+    title: "Visual Communication: Examples, Types and Importance for Brands",
     category: "Branding & Graphic Design",
     summary:
-      "What is visual communication? Explore its types, examples and importance for building a clear, memorable brand that earns customer trust.",
+      "Explore visual communication examples, types and benefits, and learn how businesses use graphic design to build trust and communicate clearly.",
     published: '2026-11-05',
     readingMinutes: 2,
     art: "design",
@@ -269,7 +269,7 @@ export const insights: Insight[] = [
   },
   {
     slug: "sound-branding-the-power-of-audio",
-    title: "Sound Branding: The Unseen Power of Audio",
+    title: "Audio Branding: How Sound Builds a Recognisable Brand",
     category: "Audio Production",
     summary:
       "How does your brand sound? The right audio production can elevate your media to the next level.",
