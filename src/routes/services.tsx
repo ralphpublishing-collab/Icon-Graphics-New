@@ -4,20 +4,20 @@ export const Route = createFileRoute('/services')({
   head: () => ({
     meta: [
       { property: 'og:url', content: 'https://icongraphics.com.ng/services/' },
-      { title: 'Creative, Media & Digital Services | ICON GRAPHICS' },
+      { title: 'Branding, Graphic Design & Digital Services | ICON GRAPHICS' },
       {
         name: 'description',
         content:
-          'Ilorin-based creative agency serving clients worldwide. Explore graphic design, branding, website development, video production, digital marketing and more.',
+          'Explore ICON GRAPHICS branding, graphic design, web design, video production, photography, digital marketing and audio services for businesses and creators.',
       },
       {
         property: 'og:title',
-        content: 'Creative, Media & Digital Services | ICON GRAPHICS',
+        content: 'Branding, Graphic Design & Digital Services | ICON GRAPHICS',
       },
       {
         property: 'og:description',
         content:
-          'Ilorin-based creative agency serving clients worldwide. Explore graphic design, branding, website development, video production, digital marketing and more.',
+          'Explore ICON GRAPHICS branding, graphic design, web design, video production, photography, digital marketing and audio services for businesses and creators.',
       },
     ],
     links: [{ rel: 'canonical', href: 'https://icongraphics.com.ng/services/' }],
