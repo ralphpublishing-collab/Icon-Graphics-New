@@ -2084,7 +2084,7 @@ export function Contact({ quote = false }: { quote?: boolean }) {
         label={quote ? 'Request a Quote' : 'Contact Us'}
         title={
           quote
-            ? 'Tell us what you are building.'
+            ? 'Request a quotation.'
             : 'Start a direct conversation.'
         }
         description={
@@ -2097,7 +2097,7 @@ export function Contact({ quote = false }: { quote?: boolean }) {
         <div className="wrap enquiry-layout">
           <aside>
             <span className="kicker">Direct Channels</span>
-            <h2>Let’s discuss your project.</h2>
+            <h2>Contact us directly.</h2>
             <div className="contact-meta-list">
               <div>
                 <small>Email</small>
@@ -2107,8 +2107,10 @@ export function Contact({ quote = false }: { quote?: boolean }) {
               </div>
               <div>
                 <small>WhatsApp</small>
-                <a href="tel:+2348086714454">+234 808 671 4454</a>
-                <a href="tel:+2348163677909">+234 816 367 7909</a>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' }}>
+                  <a href="https://wa.me/2348086714454">+234 808 671 4454</a>
+                  <a href="https://wa.me/2348163677909">+234 816 367 7909</a>
+                </div>
               </div>
             </div>
             <LocationBlock />
