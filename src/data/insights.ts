@@ -159,7 +159,7 @@ export const insights: Insight[] = [
       "Graphic design is the art of using visual elements—typography, color, imagery, and layout—to communicate a specific message. Great design doesn't just look good; it guides the viewer's eye, evokes emotion, and drives action. A logo is the face of your brand, but your overall design system is its personality. When businesses invest in cohesive graphic design, they establish immediate credibility.",
     paragraphs: [
       "Visual communication is the use of images, typography, colour, symbols and layout to share ideas without relying on words alone. Examples include logos, infographics, signage, packaging and website layouts. Its importance lies in helping people understand information quickly and recognise a brand consistently. Visual hierarchy guides the viewer's eye towards the most important message; contrast, spacing and scale make that message easier to find.",
-      "Whether it's a social media flyer, a massive billboard, or a business card, consistency and clarity are key. When visual communication is aligned with your brand strategy, it builds instant recognition, separates you from competitors, and fosters long-term trust with your audience.",
+      "Whether it is a social media flyer, a billboard or a business card, consistency and clarity are key. Types of visual communication include informational graphics such as charts, identity assets such as logos, directional signs and promotional materials. A product label can explain features, while a consistent website and logo help customers recognise the same business across platforms. ICON GRAPHICS provides branding and graphic design services for businesses that need cohesive visual assets.",
     ],
   },
   {
@@ -272,7 +272,7 @@ export const insights: Insight[] = [
     title: "Audio Branding: How Sound Builds a Recognisable Brand",
     category: "Audio Production",
     summary:
-      "How does your brand sound? The right audio production can elevate your media to the next level.",
+      "Learn what audio branding means, explore sonic logos and jingles, and discover how sound supports a consistent brand identity.",
     published: '2026-11-05',
     readingMinutes: 2,
     art: "audio",
@@ -282,10 +282,10 @@ export const insights: Insight[] = [
     },
     author: defaultAuthor,
     content:
-      "Sound is one of the most emotional senses. The right background music in a video, or a perfectly crisp voiceover in a commercial, can completely change how a brand is perceived. Audio production is about more than just recording; it's about mixing, mastering, and creating an immersive auditory experience.",
+      "Audio branding, also called sonic branding, is the strategic use of sound to express a brand’s identity. Examples include a sonic logo, a memorable jingle, a consistent voiceover style or a signature sound used across videos and adverts. Audio production includes recording, editing, mixing and mastering so these elements work clearly across formats.",
     paragraphs: [
       "Whether you need a custom brand jingle, a podcast edit, or a professional voiceover for a corporate video, investing in high-quality audio ensures your message is heard loud and clear. Poor audio quality is an instant credibility killer, no matter how good the video looks.",
-      "When audio is done right, it elevates the entire production. It sets the mood, controls the pacing, and makes your content memorable. In a world full of visual noise, a distinct and well-produced audio identity can help your brand stand out and stick in your customer's mind.",
+      "When audio is done right, it elevates the entire production. It sets the mood, controls pacing and makes content memorable. A distinct audio identity can help a brand stand out. Start with your brand personality and the channels your audience uses. A short sonic logo can close a video, while a consistent voiceover style can connect demonstrations, social clips and adverts.",
     ],
   },
 ]
