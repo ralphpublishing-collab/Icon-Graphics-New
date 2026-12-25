@@ -2106,7 +2106,7 @@ export function Contact({ quote = false }: { quote?: boolean }) {
                 </a>
               </div>
               <div>
-                <small>WhatsApp</small>
+                <small>Phone numbers</small>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' }}>
                   <a href="https://wa.me/2348086714454">+234 808 671 4454</a>
                   <a href="https://wa.me/2348163677909">+234 816 367 7909</a>
